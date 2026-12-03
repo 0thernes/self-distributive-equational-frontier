@@ -1,0 +1,138 @@
+{
+  "cycle": 2,
+  "timestamp_utc": "2026-12-03T10:01:05.500069+00:00",
+  "total_checks": 1000,
+  "unique_ids": 1000,
+  "unique_titles": 1000,
+  "passed": 994,
+  "failed": 6,
+  "pass_rate_percent": 99.4,
+  "by_domain": {
+    "D01: Lean 4.35.0 Formalization & Palomar Integrity": {
+      "pass": 97,
+      "fail": 3
+    },
+    "D02: Chiral 410x410 LD Atlas & Irreducible Shelf Basis": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D06: Polyglot Native & Reference Differential Verification": {
+      "pass": 99,
+      "fail": 1
+    },
+    "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist": {
+      "pass": 99,
+      "fail": 1
+    },
+    "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D10: Build Standard v1.2.0, Legal Hygiene & Cryptographic Integrity": {
+      "pass": 99,
+      "fail": 1
+    }
+  },
+  "by_r7_class": {
+    "bug": {
+      "pass": 120,
+      "fail": 0
+    },
+    "error": {
+      "pass": 126,
+      "fail": 1
+    },
+    "issue": {
+      "pass": 141,
+      "fail": 1
+    },
+    "problem": {
+      "pass": 108,
+      "fail": 0
+    },
+    "concern": {
+      "pass": 78,
+      "fail": 0
+    },
+    "dilemma": {
+      "pass": 36,
+      "fail": 1
+    },
+    "conflict": {
+      "pass": 188,
+      "fail": 1
+    },
+    "gap": {
+      "pass": 146,
+      "fail": 2
+    },
+    "hole": {
+      "pass": 31,
+      "fail": 0
+    },
+    "blindspot": {
+      "pass": 20,
+      "fail": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "H0074",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "AtomicEdges exact sum of 855 irreducible edges",
+      "detail": "Total atomic edge theorems = 853 (expected 855)"
+    },
+    {
+      "id": "H0076",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "conflict",
+      "title": "Global Lean named theorem inventory matches exact 12,733",
+      "detail": "Exact named Lean theorems = 12736 (expected 12,733)"
+    },
+    {
+      "id": "H0083",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "PalomarChallenge.lean contains exactly 6 sorry placeholders (and only there)",
+      "detail": "count=0"
+    },
+    {
+      "id": "H0557",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "dilemma",
+      "title": "Eshkol missing local interpreter honestly disclosed in polyglot report & LIMITATIONS.md",
+      "detail": "honest disclosure"
+    },
+    {
+      "id": "H0799",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "issue",
+      "title": "Zero leftover build clutter in paper/ directory",
+      "detail": "clean paper/"
+    },
+    {
+      "id": "H0986",
+      "domain": "D10: Build Standard v1.2.0, Legal Hygiene & Cryptographic Integrity",
+      "r7_class": "error",
+      "title": "data/MANIFEST.sha256 live SHA-256 verification passes 100%",
+      "detail": "mismatch:atlas_phase2.json"
+    }
+  ]
+}

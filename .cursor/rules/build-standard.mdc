@@ -1,0 +1,11 @@
+---
+description: Build Standard v1.2.0 and Lean 4.35.0 research integrity rules for self-distributive-equational-frontier
+globs: ["**/*"]
+alwaysApply: true
+---
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+Follow `AGENTS.md` as the canonical instruction source.
+- Never introduce `sorry`, `admit`, `native_decide`, or custom axioms into default Lean targets.
+- Never claim unrestricted finite `E677 -> E255` or infinite `LD + E371 -> E313` is solved.
+- Never label Moonlab/QGTL/QRNG as quantum hardware or inside the Lean trust base.
+- Always use `Alexander Stephen Donahue` (`Independent Researcher, Spokane, WA, USA`), never `"0thernes LLC"`.

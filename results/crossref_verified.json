@@ -1,0 +1,260 @@
+[
+  {
+    "key": "laver1992",
+    "doi": "10.1016/0001-8708(92)90016-e",
+    "title": "The left distributive law and the freeness of an algebra of elementary embeddings",
+    "authors": [
+      "Richard Laver"
+    ],
+    "year": 1992,
+    "journal": "Advances in Mathematics",
+    "volume": "91",
+    "pages": "209-231"
+  },
+  {
+    "key": "laver1995",
+    "doi": "10.1006/aima.1995.1014",
+    "title": "On the Algebra of Elementary Embeddings of a Rank into Itself",
+    "authors": [
+      "R. Laver"
+    ],
+    "year": 1995,
+    "journal": "Advances in Mathematics",
+    "volume": "110",
+    "pages": "334-346"
+  },
+  {
+    "key": "dehornoy1994",
+    "doi": "10.2307/2154598",
+    "title": "Braid Groups and Left Distributive Operations",
+    "authors": [
+      "Patrick Dehornoy"
+    ],
+    "year": 1994,
+    "journal": "Transactions of the American Mathematical Society",
+    "volume": "345",
+    "pages": "115"
+  },
+  {
+    "key": "dehornoy1998",
+    "doi": "10.1080/00927879808826252",
+    "title": "Free zeropotent left distributive systems",
+    "authors": [
+      "Patrick Dehornoy"
+    ],
+    "year": 1998,
+    "journal": "Communications in Algebra",
+    "volume": "26",
+    "pages": "1967-1978"
+  },
+  {
+    "key": "dehornoy2000",
+    "doi": "10.1007/978-3-0348-8442-6",
+    "title": "Braids and Self-Distributivity",
+    "authors": [
+      "Patrick Dehornoy"
+    ],
+    "year": 2000,
+    "journal": "",
+    "volume": "",
+    "pages": ""
+  },
+  {
+    "key": "joyce1982",
+    "doi": "10.1016/0022-4049(82)90077-9",
+    "title": "A classifying invariant of knots, the knot quandle",
+    "authors": [
+      "David Joyce"
+    ],
+    "year": 1982,
+    "journal": "Journal of Pure and Applied Algebra",
+    "volume": "23",
+    "pages": "37-65"
+  },
+  {
+    "key": "matveev1982",
+    "doi": "10.1070/sm1984v047n01abeh002630",
+    "title": "DISTRIBUTIVE GROUPOIDS IN KNOT THEORY",
+    "authors": [
+      "S V Matveev"
+    ],
+    "year": 1984,
+    "journal": "Mathematics of the USSR-Sbornik",
+    "volume": "47",
+    "pages": "73-83"
+  },
+  {
+    "key": "drinfeld1992",
+    "doi": "10.1007/bfb0101175",
+    "title": "On some unsolved problems in quantum group theory",
+    "authors": [
+      "V. G. Drinfeld"
+    ],
+    "year": 1992,
+    "journal": "Lecture Notes in Mathematics",
+    "volume": "",
+    "pages": "1-8"
+  },
+  {
+    "key": "etingof1999",
+    "doi": "10.1215/s0012-7094-99-10007-x",
+    "title": "Set-theoretical solutions to the quantum Yang-Baxter equation",
+    "authors": [
+      "Pavel Etingof",
+      "Travis Schedler",
+      "Alexandre Soloviev"
+    ],
+    "year": 1999,
+    "journal": "Duke Mathematical Journal",
+    "volume": "100",
+    "pages": "169-209"
+  },
+  {
+    "key": "guarnieri2017",
+    "doi": "10.1090/mcom/3161",
+    "title": "Skew braces and the Yang\u2013Baxter equation",
+    "authors": [
+      "L. Guarnieri",
+      "L. Vendramin"
+    ],
+    "year": 2016,
+    "journal": "Mathematics of Computation",
+    "volume": "86",
+    "pages": "2519-2534"
+  },
+  {
+    "key": "dougherty1993",
+    "doi": "10.1093/oso/9780198538622.003.0006",
+    "title": "Critical Points in an Algebra of Elementary Embeddings, II",
+    "authors": [
+      "Randall Dougherty"
+    ],
+    "year": 1996,
+    "journal": "Logic: from Foundations to Applications",
+    "volume": "",
+    "pages": "103-136"
+  },
+  {
+    "key": "crans2004",
+    "doi": "10.70930/tac/17zgrru6",
+    "title": "Higher-Dimensional Algebra VI: Lie 2-Algebras",
+    "authors": [
+      "John C. Baez",
+      "Alissa S. Crans"
+    ],
+    "year": 2004,
+    "journal": "Theory and Applications of Categories",
+    "volume": "12",
+    "pages": "492-528"
+  },
+  {
+    "key": "stanovsky2015",
+    "doi": "10.1016/0012-365x(92)90297-s",
+    "title": "Quasigroups and quandles",
+    "authors": [
+      "Jonathan D.H. Smith"
+    ],
+    "year": 1992,
+    "journal": "Discrete Mathematics",
+    "volume": "109",
+    "pages": "277-282"
+  },
+  {
+    "key": "dehornoy1996",
+    "doi": "10.2307/421170",
+    "title": "Another Use of Set Theory",
+    "authors": [
+      "Patrick Dehornoy"
+    ],
+    "year": 1996,
+    "journal": "Bulletin of Symbolic Logic",
+    "volume": "2",
+    "pages": "379-391"
+  },
+  {
+    "key": "jezek1997",
+    "doi": "10.1023/a:1022826819995",
+    "title": "Enumerating left distributive groupoids",
+    "authors": [
+      "Jaroslav Je\u017eek"
+    ],
+    "year": 1997,
+    "journal": "Czechoslovak Mathematical Journal",
+    "volume": "47",
+    "pages": "717-727"
+  },
+  {
+    "key": "jezek1995",
+    "doi": "10.7151/dmgaa.1101",
+    "title": "Subdirectly irreducible non-idempotent left symmetric left distributive groupoids",
+    "authors": [
+      "Emil Jer\u00e1bek",
+      "Tom\u00e1s Kepka",
+      "David Stanovsky"
+    ],
+    "year": 2005,
+    "journal": "Discussiones Mathematicae - General Algebra and Applications",
+    "volume": "25",
+    "pages": "235"
+  },
+  {
+    "key": "dougherty1993_i",
+    "doi": "10.1016/0168-0072(93)90012-3",
+    "title": "Critical points in an algebra of elementary embeddings",
+    "authors": [
+      "Randall Dougherty"
+    ],
+    "year": 1993,
+    "journal": "Annals of Pure and Applied Logic",
+    "volume": "65",
+    "pages": "211-241"
+  },
+  {
+    "key": "rump2007",
+    "doi": "10.1016/j.jalgebra.2006.03.040",
+    "title": "Braces, radical rings, and the quantum Yang\u2013Baxter equation",
+    "authors": [
+      "Wolfgang Rump"
+    ],
+    "year": 2007,
+    "journal": "Journal of Algebra",
+    "volume": "307",
+    "pages": "153-170"
+  },
+  {
+    "key": "stanovsky2015_q",
+    "doi": "10.1016/0012-365x(92)90297-s",
+    "title": "Quasigroups and quandles",
+    "authors": [
+      "Jonathan D.H. Smith"
+    ],
+    "year": 1992,
+    "journal": "Discrete Mathematics",
+    "volume": "109",
+    "pages": "277-282"
+  },
+  {
+    "key": "brieskorn1988",
+    "doi": "10.1090/conm/078/975077",
+    "title": "Automorphic sets and braids and singularities",
+    "authors": [
+      "E. Brieskorn"
+    ],
+    "year": 1988,
+    "journal": "Contemporary Mathematics",
+    "volume": "",
+    "pages": "45-115"
+  },
+  {
+    "key": "dehornoy1998_check",
+    "doi": "10.1080/00927879808826252",
+    "title": "Free zeropotent left distributive systems",
+    "authors": [
+      "Patrick Dehornoy"
+    ],
+    "year": 1998,
+    "journal": "Communications in Algebra",
+    "volume": "26",
+    "pages": "1967-1978"
+  }
+]

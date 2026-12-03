@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "self-distributive-frontier"
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Zero-dependency #![forbid(unsafe_code)] Rust equational prover, Bad Laver engine, and independent differential verifier for the Chiral Self-Distributive Equational Universe."
+
+[lib]
+name = "self_distributive_kb"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true

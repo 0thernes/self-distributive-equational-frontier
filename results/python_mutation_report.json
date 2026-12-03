@@ -1,0 +1,41 @@
+{
+  "engine": "python-ast-mutation-test",
+  "target": "reference/oracle.py",
+  "total_mutants": 6,
+  "killed": 6,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "details": [
+    {
+      "mutant": "flip_shelf_eq",
+      "status": "KILLED",
+      "rc": 1
+    },
+    {
+      "mutant": "corrupt_m48_cell",
+      "status": "KILLED",
+      "rc": 1
+    },
+    {
+      "mutant": "corrupt_q4_cell",
+      "status": "KILLED",
+      "rc": 1
+    },
+    {
+      "mutant": "corrupt_true_count",
+      "status": "KILLED",
+      "rc": 1
+    },
+    {
+      "mutant": "corrupt_laver_init",
+      "status": "KILLED",
+      "rc": 1
+    },
+    {
+      "mutant": "corrupt_r5_coeff",
+      "status": "KILLED",
+      "rc": 1
+    }
+  ],
+  "all_killed": true
+}

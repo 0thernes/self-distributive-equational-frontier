@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright (c) 2026 Alexander Stephen Donahue -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <title>The Chiral Self-Distributive Equational Universe — Lean 4 Blueprint &amp; Interactive Atlas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header role="banner">
+    <h1>The Chiral Self-Distributive Equational Universe</h1>
+    <p class="subtitle">
+      Independent Research Preprint (Not Peer Reviewed) &middot; Alexander Stephen Donahue
+      (ORCID 0009-0006-8168-9648) &middot; Exhaustive 410 &times; 410 Finite-Shelf Atlas,
+      2-Adic Bad Laver Bounds, Yang&ndash;Baxter Bridges, Finite-vs-Infinite Separation, and E677 Bridge.
+    </p>
+    <div class="badges" aria-label="Verification status badges">
+      <span class="badge badge-pass">12,733 Lean 4.35.0 Theorems</span>
+      <span class="badge badge-pass">6 / 6 Independent Kernels PASS</span>
+      <span class="badge badge-pass">168,100 / 168,100 Finite Pairs Resolved (0 OPEN)</span>
+      <span class="badge badge-info">Zero sorry / Zero native_decide</span>
+      <span class="badge badge-warn">Not Peer Reviewed &middot; Open Boundaries Explicit</span>
+    </div>
+  </header>
+
+  <nav role="navigation" aria-label="Primary sections">
+    <a href="#overview">Overview</a>
+    <a href="#blueprint">5-Track Lean Blueprint</a>
+    <a href="#atlas-explorer">410 &times; 410 Atlas Explorer</a>
+    <a href="#laver-explorer">Bad Laver Spectrum</a>
+    <a href="#kernels">Multi-Kernel &amp; Polyglot Audit</a>
+  </nav>
+
+  <main id="main-content" role="main">
+    <section id="overview">
+      <h2>Headline Verification Metrics</h2>
+      <div class="grid-cards">
+        <div class="card"><div class="card-num">12,733</div><div class="card-label">Individually named Lean 4.35.0 theorems (zero Mathlib)</div></div>
+        <div class="card"><div class="card-num">168,100</div><div class="card-label">Chiral order-&le;3 finite-shelf pairs (69,069 TRUE / 99,031 FALSE)</div></div>
+        <div class="card"><div class="card-num">104 / 105</div><div class="card-label">Exact finite vs. general equivalence classes (Je&zcaron;ek&ndash;Dehornoy split)</div></div>
+        <div class="card"><div class="card-num">36</div><div class="card-label">Strictly irreducible finite shelves (orders 2&ndash;9, peak M<sub>48,9</sub>)</div></div>
+      </div>
+    </section>
+
+    <section id="blueprint">
+      <h2>Five-Track Lean 4 Blueprint &amp; Honest Verification Boundaries</h2>
+      <div class="track-list" id="track-list"></div>
+    </section>
+
+    <section id="atlas-explorer">
+      <h2>Interactive 410 &times; 410 Chiral Order-&le;3 LD Implication Explorer</h2>
+      <p>Select any two canonical chiral magma equations <span class="mono">E_i</span> and <span class="mono">E_j</span> (<span class="mono">0..409</span>) modulo Left Self-Distributivity (<span class="mono">x &#9655; (y &#9655; z) = (x &#9655; y) &#9655; (x &#9655; z)</span>).</p>
+      <div class="controls">
+        <div class="field">
+          <label for="eq-src">Premise Equation E<sub>i</sub></label>
+          <select id="eq-src"></select>
+        </div>
+        <div class="field">
+          <label for="eq-dst">Conclusion Equation E<sub>j</sub></label>
+          <select id="eq-dst"></select>
+        </div>
+        <button type="button" id="btn-check-pair">Check Implication</button>
+        <button type="button" id="btn-preset-e48">Preset: E48 &not;&rArr; E374 (Order 9)</button>
+        <button type="button" id="btn-preset-jezek">Preset: E316 &rArr;<sub>fin</sub> E313 (Je&zcaron;ek)</button>
+      </div>
+      <div id="pair-result" class="result-box" aria-live="polite"></div>
+    </section>
+
+    <section id="laver-explorer">
+      <h2>Bad Laver Table S<sub>n</sub> Exact LD-Fraction Spectrum (n = 1..96)</h2>
+      <div class="controls">
+        <div class="field">
+          <label for="laver-filter">Filter 2-adic family</label>
+          <select id="laver-filter">
+            <option value="all">All n = 1..96</option>
+            <option value="pow2">Classical Laver A_k (n = 2^k, f(n) = 1)</option>
+            <option value="band3">3 &middot; 2^k Band (Theorem: f(n) &ge; 2/3)</option>
+            <option value="odd">Odd n &ge; 3 (Theorem: never LD)</option>
+          </select>
+        </div>
+      </div>
+      <div id="laver-table-wrap"></div>
+    </section>
+
+    <section id="kernels">
+      <h2>Six-Kernel Lean 4.35.0 &amp; Polyglot Differential Audit</h2>
+      <p>Every formal claim is checked by six independent Lean kernels (zero <code>sorryAx</code>, zero <code>native_decide</code>); numerical and quantum-information companions (Moonlab WASM, QGTL, QRNG) execute strictly on classical CPUs outside the Lean trust base.</p>
+      <div id="kernel-table-wrap"></div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    Copyright &copy; 2026 Alexander Stephen Donahue &middot; Code: Apache-2.0 &middot; Docs/Blueprint: CC-BY-4.0 &middot;
+    Repository: <a href="https://github.com/0thernes/self-distributive-equational-frontier">github.com/0thernes/self-distributive-equational-frontier</a>
+  </footer>
+
+  <script src="atlas_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

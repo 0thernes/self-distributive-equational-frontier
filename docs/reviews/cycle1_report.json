@@ -1,0 +1,1867 @@
+{
+  "cycle": 1,
+  "timestamp_utc": "2026-12-03T09:51:25.319147+00:00",
+  "total_checks": 1000,
+  "unique_ids": 1000,
+  "unique_titles": 1000,
+  "passed": 747,
+  "failed": 253,
+  "pass_rate_percent": 74.7,
+  "by_domain": {
+    "D01: Lean 4.35.0 Formalization & Palomar Integrity": {
+      "pass": 40,
+      "fail": 60
+    },
+    "D02: Chiral 410x410 LD Atlas & Irreducible Shelf Basis": {
+      "pass": 98,
+      "fail": 2
+    },
+    "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands": {
+      "pass": 14,
+      "fail": 86
+    },
+    "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677": {
+      "pass": 89,
+      "fail": 11
+    },
+    "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate": {
+      "pass": 76,
+      "fail": 24
+    },
+    "D06: Polyglot Native & Reference Differential Verification": {
+      "pass": 82,
+      "fail": 18
+    },
+    "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)": {
+      "pass": 78,
+      "fail": 22
+    },
+    "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist": {
+      "pass": 89,
+      "fail": 11
+    },
+    "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity": {
+      "pass": 86,
+      "fail": 14
+    },
+    "D10: Build Standard v1.2.0, Legal Hygiene & Cryptographic Integrity": {
+      "pass": 95,
+      "fail": 5
+    }
+  },
+  "by_r7_class": {
+    "bug": {
+      "pass": 113,
+      "fail": 7
+    },
+    "error": {
+      "pass": 80,
+      "fail": 47
+    },
+    "issue": {
+      "pass": 119,
+      "fail": 23
+    },
+    "problem": {
+      "pass": 23,
+      "fail": 85
+    },
+    "concern": {
+      "pass": 58,
+      "fail": 20
+    },
+    "dilemma": {
+      "pass": 35,
+      "fail": 2
+    },
+    "conflict": {
+      "pass": 164,
+      "fail": 25
+    },
+    "gap": {
+      "pass": 119,
+      "fail": 29
+    },
+    "hole": {
+      "pass": 16,
+      "fail": 15
+    },
+    "blindspot": {
+      "pass": 20,
+      "fail": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "H0003",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/PalomarSolution.lean",
+      "detail": "lean/PalomarSolution.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0006",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/AtomicEdges/Shard0.lean",
+      "detail": "lean/SelfDistributive/AtomicEdges/Shard0.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0007",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/AtomicEdges/Shard1.lean",
+      "detail": "lean/SelfDistributive/AtomicEdges/Shard1.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0008",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/AtomicEdges/Shard2.lean",
+      "detail": "lean/SelfDistributive/AtomicEdges/Shard2.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0009",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/AtomicEdges/Shard3.lean",
+      "detail": "lean/SelfDistributive/AtomicEdges/Shard3.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0010",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/BadLaver.lean",
+      "detail": "lean/SelfDistributive/BadLaver.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0011",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/ClassEquiv.lean",
+      "detail": "lean/SelfDistributive/ClassEquiv.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0012",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/CompleteAtlas.lean",
+      "detail": "lean/SelfDistributive/CompleteAtlas.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0013",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/Core.lean",
+      "detail": "lean/SelfDistributive/Core.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0014",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/Equation677.lean",
+      "detail": "lean/SelfDistributive/Equation677.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0015",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/Equations.lean",
+      "detail": "lean/SelfDistributive/Equations.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0018",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/Models.lean",
+      "detail": "lean/SelfDistributive/Models.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0020",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Dispatch0.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Dispatch0.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0021",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Dispatch1.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Dispatch1.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0022",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Dispatch2.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Dispatch2.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0023",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Dispatch3.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Dispatch3.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0024",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Dispatch4.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Dispatch4.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0025",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Dispatch5.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Dispatch5.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0026",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Dispatch6.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Dispatch6.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0027",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Dispatch7.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Dispatch7.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0028",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard00.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard00.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0029",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard01.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard01.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0030",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard02.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard02.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0031",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard03.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard03.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0032",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard04.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard04.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0033",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard05.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard05.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0034",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard06.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard06.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0035",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard07.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard07.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0036",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard08.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard08.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0037",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard09.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard09.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0038",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard10.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard10.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0039",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard11.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard11.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0040",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard12.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard12.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0041",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard13.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard13.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0042",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard14.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard14.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0043",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/SelfDistributive/QuotientMatrix/Shard15.lean",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard15.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0044",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/Solution.lean",
+      "detail": "lean/Solution.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0045",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "error",
+      "title": "Lean module hygiene & Palomar cap: lean/VerifyAxioms.lean",
+      "detail": "lean/VerifyAxioms.lean contains CRLF line endings"
+    },
+    {
+      "id": "H0046",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard00 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard00.lean has 728 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0047",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard01 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard01.lean has 728 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0048",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard02 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard02.lean has 728 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0049",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard03 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard03.lean has 728 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0050",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard04 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard04.lean has 728 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0051",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard05 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard05.lean has 728 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0052",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard06 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard06.lean has 728 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0053",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard07 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard07.lean has 728 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0054",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard08 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard08.lean has 624 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0055",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard09 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard09.lean has 624 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0056",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard10 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard10.lean has 624 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0057",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard11 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard11.lean has 624 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0058",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard12 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard12.lean has 624 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0059",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard13 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard13.lean has 624 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0060",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard14 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard14.lean has 624 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0061",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "QuotientMatrix Shard15 exact 676 unique theorems",
+      "detail": "lean/SelfDistributive/QuotientMatrix/Shard15.lean has 624 theorems, expected 676 (6.5*104 = 676)"
+    },
+    {
+      "id": "H0074",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "AtomicEdges exact sum of 855 irreducible edges",
+      "detail": "Total atomic edge theorems = 0 (expected 855)"
+    },
+    {
+      "id": "H0076",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "conflict",
+      "title": "Global Lean named theorem inventory matches exact 12,733",
+      "detail": "Exact named Lean theorems (excl. PalomarChallenge) = 12736 (expected 12,733)"
+    },
+    {
+      "id": "H0083",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "PalomarChallenge.lean contains exactly 6 sorry placeholders (and only there)",
+      "detail": "count=0"
+    },
+    {
+      "id": "H0085",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "NonVacuity.lean provides concrete witnesses for every track hypothesis",
+      "detail": "theorems=0"
+    },
+    {
+      "id": "H0087",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "Core.lean contains QYBE biconditional and SkewLeftBrace theorem",
+      "detail": "checked Core.lean"
+    },
+    {
+      "id": "H0093",
+      "domain": "D01: Lean 4.35.0 Formalization & Palomar Integrity",
+      "r7_class": "gap",
+      "title": "ClassEquiv.lean collapses all 410 equations into 104 canonical representatives",
+      "detail": "count=0"
+    },
+    {
+      "id": "H0190",
+      "domain": "D02: Chiral 410x410 LD Atlas & Irreducible Shelf Basis",
+      "r7_class": "gap",
+      "title": "Exact 816 verified Rust KB proofs + 25 BFS + 12 Hand + 2 Jezek = 855",
+      "detail": "kb=816, bfs=25, hand=16, jezek=3"
+    },
+    {
+      "id": "H0198",
+      "domain": "D02: Chiral 410x410 LD Atlas & Irreducible Shelf Basis",
+      "r7_class": "hole",
+      "title": "Every Hasse cover edge (u, v) has distinct finite equivalence classes",
+      "detail": "all 243 covers cross-class"
+    },
+    {
+      "id": "H0203",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=03 exact-LD density & 2-adic bound",
+      "detail": "S_3 ratio mismatch"
+    },
+    {
+      "id": "H0206",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=06 exact-LD density & 2-adic bound",
+      "detail": "S_6 ratio mismatch"
+    },
+    {
+      "id": "H0207",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=07 exact-LD density & 2-adic bound",
+      "detail": "S_7 ratio mismatch"
+    },
+    {
+      "id": "H0209",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=09 exact-LD density & 2-adic bound",
+      "detail": "S_9 ratio mismatch"
+    },
+    {
+      "id": "H0211",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=11 exact-LD density & 2-adic bound",
+      "detail": "S_11 ratio mismatch"
+    },
+    {
+      "id": "H0212",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=12 exact-LD density & 2-adic bound",
+      "detail": "S_12 ratio mismatch"
+    },
+    {
+      "id": "H0213",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=13 exact-LD density & 2-adic bound",
+      "detail": "S_13 ratio mismatch"
+    },
+    {
+      "id": "H0214",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=14 exact-LD density & 2-adic bound",
+      "detail": "S_14 ratio mismatch"
+    },
+    {
+      "id": "H0215",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=15 exact-LD density & 2-adic bound",
+      "detail": "S_15 ratio mismatch"
+    },
+    {
+      "id": "H0217",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=17 exact-LD density & 2-adic bound",
+      "detail": "S_17 ratio mismatch"
+    },
+    {
+      "id": "H0218",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=18 exact-LD density & 2-adic bound",
+      "detail": "S_18 ratio mismatch"
+    },
+    {
+      "id": "H0219",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=19 exact-LD density & 2-adic bound",
+      "detail": "S_19 ratio mismatch"
+    },
+    {
+      "id": "H0221",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=21 exact-LD density & 2-adic bound",
+      "detail": "S_21 ratio mismatch"
+    },
+    {
+      "id": "H0222",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=22 exact-LD density & 2-adic bound",
+      "detail": "S_22 ratio mismatch"
+    },
+    {
+      "id": "H0223",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=23 exact-LD density & 2-adic bound",
+      "detail": "S_23 ratio mismatch"
+    },
+    {
+      "id": "H0224",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=24 exact-LD density & 2-adic bound",
+      "detail": "S_24 ratio mismatch"
+    },
+    {
+      "id": "H0226",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=26 exact-LD density & 2-adic bound",
+      "detail": "S_26 ratio mismatch"
+    },
+    {
+      "id": "H0227",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=27 exact-LD density & 2-adic bound",
+      "detail": "S_27 ratio mismatch"
+    },
+    {
+      "id": "H0228",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=28 exact-LD density & 2-adic bound",
+      "detail": "S_28 ratio mismatch"
+    },
+    {
+      "id": "H0229",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=29 exact-LD density & 2-adic bound",
+      "detail": "S_29 ratio mismatch"
+    },
+    {
+      "id": "H0230",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=30 exact-LD density & 2-adic bound",
+      "detail": "S_30 ratio mismatch"
+    },
+    {
+      "id": "H0231",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=31 exact-LD density & 2-adic bound",
+      "detail": "S_31 ratio mismatch"
+    },
+    {
+      "id": "H0233",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=33 exact-LD density & 2-adic bound",
+      "detail": "S_33 ratio mismatch"
+    },
+    {
+      "id": "H0234",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=34 exact-LD density & 2-adic bound",
+      "detail": "S_34 ratio mismatch"
+    },
+    {
+      "id": "H0235",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=35 exact-LD density & 2-adic bound",
+      "detail": "S_35 ratio mismatch"
+    },
+    {
+      "id": "H0236",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=36 exact-LD density & 2-adic bound",
+      "detail": "S_36 ratio mismatch"
+    },
+    {
+      "id": "H0237",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=37 exact-LD density & 2-adic bound",
+      "detail": "S_37 ratio mismatch"
+    },
+    {
+      "id": "H0238",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=38 exact-LD density & 2-adic bound",
+      "detail": "S_38 ratio mismatch"
+    },
+    {
+      "id": "H0239",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=39 exact-LD density & 2-adic bound",
+      "detail": "S_39 ratio mismatch"
+    },
+    {
+      "id": "H0241",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=41 exact-LD density & 2-adic bound",
+      "detail": "S_41 ratio mismatch"
+    },
+    {
+      "id": "H0242",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=42 exact-LD density & 2-adic bound",
+      "detail": "S_42 ratio mismatch"
+    },
+    {
+      "id": "H0243",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=43 exact-LD density & 2-adic bound",
+      "detail": "S_43 ratio mismatch"
+    },
+    {
+      "id": "H0244",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=44 exact-LD density & 2-adic bound",
+      "detail": "S_44 ratio mismatch"
+    },
+    {
+      "id": "H0245",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=45 exact-LD density & 2-adic bound",
+      "detail": "S_45 ratio mismatch"
+    },
+    {
+      "id": "H0246",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=46 exact-LD density & 2-adic bound",
+      "detail": "S_46 ratio mismatch"
+    },
+    {
+      "id": "H0247",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=47 exact-LD density & 2-adic bound",
+      "detail": "S_47 ratio mismatch"
+    },
+    {
+      "id": "H0248",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=48 exact-LD density & 2-adic bound",
+      "detail": "S_48 ratio mismatch"
+    },
+    {
+      "id": "H0249",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=49 exact-LD density & 2-adic bound",
+      "detail": "S_49 ratio mismatch"
+    },
+    {
+      "id": "H0251",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=51 exact-LD density & 2-adic bound",
+      "detail": "S_51 ratio mismatch"
+    },
+    {
+      "id": "H0252",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=52 exact-LD density & 2-adic bound",
+      "detail": "S_52 ratio mismatch"
+    },
+    {
+      "id": "H0253",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=53 exact-LD density & 2-adic bound",
+      "detail": "S_53 ratio mismatch"
+    },
+    {
+      "id": "H0254",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=54 exact-LD density & 2-adic bound",
+      "detail": "S_54 ratio mismatch"
+    },
+    {
+      "id": "H0255",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=55 exact-LD density & 2-adic bound",
+      "detail": "S_55 ratio mismatch"
+    },
+    {
+      "id": "H0256",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=56 exact-LD density & 2-adic bound",
+      "detail": "S_56 ratio mismatch"
+    },
+    {
+      "id": "H0257",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=57 exact-LD density & 2-adic bound",
+      "detail": "S_57 ratio mismatch"
+    },
+    {
+      "id": "H0258",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=58 exact-LD density & 2-adic bound",
+      "detail": "S_58 ratio mismatch"
+    },
+    {
+      "id": "H0259",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=59 exact-LD density & 2-adic bound",
+      "detail": "S_59 ratio mismatch"
+    },
+    {
+      "id": "H0260",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=60 exact-LD density & 2-adic bound",
+      "detail": "S_60 ratio mismatch"
+    },
+    {
+      "id": "H0261",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=61 exact-LD density & 2-adic bound",
+      "detail": "S_61 ratio mismatch"
+    },
+    {
+      "id": "H0262",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=62 exact-LD density & 2-adic bound",
+      "detail": "S_62 ratio mismatch"
+    },
+    {
+      "id": "H0263",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=63 exact-LD density & 2-adic bound",
+      "detail": "S_63 ratio mismatch"
+    },
+    {
+      "id": "H0265",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=65 exact-LD density & 2-adic bound",
+      "detail": "S_65 ratio mismatch"
+    },
+    {
+      "id": "H0266",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=66 exact-LD density & 2-adic bound",
+      "detail": "S_66 ratio mismatch"
+    },
+    {
+      "id": "H0267",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=67 exact-LD density & 2-adic bound",
+      "detail": "S_67 ratio mismatch"
+    },
+    {
+      "id": "H0268",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=68 exact-LD density & 2-adic bound",
+      "detail": "S_68 ratio mismatch"
+    },
+    {
+      "id": "H0269",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=69 exact-LD density & 2-adic bound",
+      "detail": "S_69 ratio mismatch"
+    },
+    {
+      "id": "H0270",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=70 exact-LD density & 2-adic bound",
+      "detail": "S_70 ratio mismatch"
+    },
+    {
+      "id": "H0271",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=71 exact-LD density & 2-adic bound",
+      "detail": "S_71 ratio mismatch"
+    },
+    {
+      "id": "H0272",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=72 exact-LD density & 2-adic bound",
+      "detail": "S_72 ratio mismatch"
+    },
+    {
+      "id": "H0273",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=73 exact-LD density & 2-adic bound",
+      "detail": "S_73 ratio mismatch"
+    },
+    {
+      "id": "H0274",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=74 exact-LD density & 2-adic bound",
+      "detail": "S_74 ratio mismatch"
+    },
+    {
+      "id": "H0275",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=75 exact-LD density & 2-adic bound",
+      "detail": "S_75 ratio mismatch"
+    },
+    {
+      "id": "H0276",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=76 exact-LD density & 2-adic bound",
+      "detail": "S_76 ratio mismatch"
+    },
+    {
+      "id": "H0277",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=77 exact-LD density & 2-adic bound",
+      "detail": "S_77 ratio mismatch"
+    },
+    {
+      "id": "H0278",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=78 exact-LD density & 2-adic bound",
+      "detail": "S_78 ratio mismatch"
+    },
+    {
+      "id": "H0279",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=79 exact-LD density & 2-adic bound",
+      "detail": "S_79 ratio mismatch"
+    },
+    {
+      "id": "H0280",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=80 exact-LD density & 2-adic bound",
+      "detail": "S_80 ratio mismatch"
+    },
+    {
+      "id": "H0281",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=81 exact-LD density & 2-adic bound",
+      "detail": "S_81 ratio mismatch"
+    },
+    {
+      "id": "H0282",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=82 exact-LD density & 2-adic bound",
+      "detail": "S_82 ratio mismatch"
+    },
+    {
+      "id": "H0283",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=83 exact-LD density & 2-adic bound",
+      "detail": "S_83 ratio mismatch"
+    },
+    {
+      "id": "H0284",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=84 exact-LD density & 2-adic bound",
+      "detail": "S_84 ratio mismatch"
+    },
+    {
+      "id": "H0285",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=85 exact-LD density & 2-adic bound",
+      "detail": "S_85 ratio mismatch"
+    },
+    {
+      "id": "H0286",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=86 exact-LD density & 2-adic bound",
+      "detail": "S_86 ratio mismatch"
+    },
+    {
+      "id": "H0287",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=87 exact-LD density & 2-adic bound",
+      "detail": "S_87 ratio mismatch"
+    },
+    {
+      "id": "H0288",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=88 exact-LD density & 2-adic bound",
+      "detail": "S_88 ratio mismatch"
+    },
+    {
+      "id": "H0289",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=89 exact-LD density & 2-adic bound",
+      "detail": "S_89 ratio mismatch"
+    },
+    {
+      "id": "H0290",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=90 exact-LD density & 2-adic bound",
+      "detail": "S_90 ratio mismatch"
+    },
+    {
+      "id": "H0291",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=91 exact-LD density & 2-adic bound",
+      "detail": "S_91 ratio mismatch"
+    },
+    {
+      "id": "H0292",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=92 exact-LD density & 2-adic bound",
+      "detail": "S_92 ratio mismatch"
+    },
+    {
+      "id": "H0293",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=93 exact-LD density & 2-adic bound",
+      "detail": "S_93 ratio mismatch"
+    },
+    {
+      "id": "H0294",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=94 exact-LD density & 2-adic bound",
+      "detail": "S_94 ratio mismatch"
+    },
+    {
+      "id": "H0295",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=95 exact-LD density & 2-adic bound",
+      "detail": "S_95 ratio mismatch"
+    },
+    {
+      "id": "H0296",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "problem",
+      "title": "Bad Laver order n=96 exact-LD density & 2-adic bound",
+      "detail": "S_96 ratio mismatch"
+    },
+    {
+      "id": "H0297",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "bug",
+      "title": "Bad Laver S_3 concrete odd counterexample fails LD at (0,1,0)",
+      "detail": "S_3 at (0,1,0): lhs=1, rhs=1"
+    },
+    {
+      "id": "H0298",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "conflict",
+      "title": "Paper data files laver_{pow2,odd,even,band3}.dat cover all 96 orders",
+      "detail": "sum of pow2+odd+even dat rows == 96"
+    },
+    {
+      "id": "H0299",
+      "domain": "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands",
+      "r7_class": "conflict",
+      "title": "docs/site/atlas_data.js embeds all 96 Bad Laver spectrum entries matching Rust",
+      "detail": "checked atlas_data.js"
+    },
+    {
+      "id": "H0304",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "problem",
+      "title": "nonMedialQ4 violates mediality (x*y)*(z*w) = (x*z)*(y*w)",
+      "detail": "non-medial witness confirmed"
+    },
+    {
+      "id": "H0325",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "concern",
+      "title": "nonMedialQ4 explicitly proved with zero axioms [] in Lean",
+      "detail": "zero axioms []"
+    },
+    {
+      "id": "H0331",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "bug",
+      "title": "alexanderF11 satisfies E677 on all 121 pairs",
+      "detail": "121/121"
+    },
+    {
+      "id": "H0333",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "problem",
+      "title": "alexanderF11 is strictly NON-involutory (separating LD+E677 from involutory keis)",
+      "detail": "non-involutory at (0,1)"
+    },
+    {
+      "id": "H0336",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "gap",
+      "title": "Lean proves ld_e677_implies_idempotent with ZERO axioms []",
+      "detail": "[]"
+    },
+    {
+      "id": "H0337",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "gap",
+      "title": "Lean proves ld_e677_implies_e255 with ZERO axioms []",
+      "detail": "[]"
+    },
+    {
+      "id": "H0356",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "gap",
+      "title": "Core.lean proves shelf_iff_yangBaxter biconditional",
+      "detail": "symbol shelf_iff_yangBaxter in Core.lean"
+    },
+    {
+      "id": "H0366",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "hole",
+      "title": "NonVacuity.lean includes infinite Nat-shift witness",
+      "detail": "natShift in NonVacuity.lean"
+    },
+    {
+      "id": "H0379",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "conflict",
+      "title": "Track 4 Palomar theorem uses ZERO Classical.choice ([propext, Quot.sound])",
+      "detail": "verified exact axiom set"
+    },
+    {
+      "id": "H0398",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "bug",
+      "title": "Infinite Nat-shift model in Core.lean satisfies LD & refutes finite collapse",
+      "detail": "present"
+    },
+    {
+      "id": "H0399",
+      "domain": "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677",
+      "r7_class": "bug",
+      "title": "Infinite Int-dyadic model in Core.lean satisfies LD & idempotency",
+      "detail": "present"
+    },
+    {
+      "id": "H0461",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "error",
+      "title": "Independent proof kernel 'lean' reported PASS",
+      "detail": "None"
+    },
+    {
+      "id": "H0462",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "error",
+      "title": "Independent proof kernel 'leanchecker' reported PASS",
+      "detail": "None"
+    },
+    {
+      "id": "H0463",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "error",
+      "title": "Independent proof kernel 'leanchecker_paranoid' reported PASS",
+      "detail": "None"
+    },
+    {
+      "id": "H0464",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "error",
+      "title": "Independent proof kernel 'con_leche' reported PASS",
+      "detail": "None"
+    },
+    {
+      "id": "H0465",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "error",
+      "title": "Independent proof kernel 'con_ron' reported PASS",
+      "detail": "None"
+    },
+    {
+      "id": "H0466",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "error",
+      "title": "Independent proof kernel 'nanoda_bin' reported PASS",
+      "detail": "{'pass': True, 'rc': 0, 'elapsed_s': 79.21, 'stdout': 'Checked 73259 declarations with no typechecker errors', 'stderr': ''}"
+    },
+    {
+      "id": "H0467",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "concern",
+      "title": "con-leche verified exactly 71,822 declarations",
+      "detail": "EXCEPTION: KeyError: 'con_leche'"
+    },
+    {
+      "id": "H0468",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "concern",
+      "title": "con-ron verified exactly 71,822 declarations",
+      "detail": "EXCEPTION: KeyError: 'con_ron'"
+    },
+    {
+      "id": "H0469",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "concern",
+      "title": "nanoda_bin verified 73,259 declarations with 0 errors",
+      "detail": "{'pass': True, 'rc': 0, 'elapsed_s': 79.21, 'stdout': 'Checked 73259 declarations with no typechecker errors', 'stderr': ''}"
+    },
+    {
+      "id": "H0471",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "hole",
+      "title": "Live negative tamper gate rejected false FinImplies Eq48 Eq374 (rc != 0)",
+      "detail": "EXCEPTION: KeyError: 'negative_tamper_gate'"
+    },
+    {
+      "id": "H0472",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "Palomar 6/6 signature match gate passed",
+      "detail": "{'pass': True, 'count': 6, 'theorems': ['track1_complete_finite_atlas', 'track1_e48_not_implies_e374', 'track2_bad_laver_frontier', 'track3_yang_baxter_and_minimal_non_medial', 'track4_finite_infinite_separation', 'track5_equation677_bridge']}"
+    },
+    {
+      "id": "H0473",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "VerifyAxioms zero-banned-axiom gate passed",
+      "detail": "{'pass': True, 'rc': 0, 'elapsed_s': 0.802, 'audited_theorems': 30, 'banned_hits': []}"
+    },
+    {
+      "id": "H0476",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "six_kernels_report.json records 12,733 named theorems",
+      "detail": "{'total_lean_theorems': 12733, 'lean_files_counted': 43, 'max_lines_per_file': 5467}"
+    },
+    {
+      "id": "H0482",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "formalization.yaml records 12,733 named theorems",
+      "detail": "checked 12733"
+    },
+    {
+      "id": "H0483",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "formalization.yaml records 168,100 finite pairs",
+      "detail": "checked 168100"
+    },
+    {
+      "id": "H0484",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "formalization.yaml records 69,069 finite true pairs",
+      "detail": "checked 69069"
+    },
+    {
+      "id": "H0485",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "formalization.yaml records 99,031 finite false pairs",
+      "detail": "checked 99031"
+    },
+    {
+      "id": "H0486",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "formalization.yaml records 104 finite classes",
+      "detail": "checked 104"
+    },
+    {
+      "id": "H0487",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "formalization.yaml records 105 general classes",
+      "detail": "checked 105"
+    },
+    {
+      "id": "H0489",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "formalization.yaml documents nanoda_bin kernel",
+      "detail": "checked nanoda"
+    },
+    {
+      "id": "H0490",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "formalization.yaml documents con-leche kernel",
+      "detail": "checked con-leche"
+    },
+    {
+      "id": "H0491",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "formalization.yaml documents con-ron kernel",
+      "detail": "checked con-ron"
+    },
+    {
+      "id": "H0492",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "conflict",
+      "title": "formalization.yaml documents leanchecker kernel",
+      "detail": "checked leanchecker"
+    },
+    {
+      "id": "H0499",
+      "domain": "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate",
+      "r7_class": "concern",
+      "title": "docs/STATEMENT_FIDELITY.md maps every paper theorem to Lean declaration",
+      "detail": "all 5 tracks mapped"
+    },
+    {
+      "id": "H0516",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "bug",
+      "title": "Rust src/lib.rs implements Bad Laver generator & LD check",
+      "detail": "present"
+    },
+    {
+      "id": "H0520",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "issue",
+      "title": "Rust source files use LF line endings",
+      "detail": "all LF"
+    },
+    {
+      "id": "H0534",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "C11 mutation detail #1 verified KILLED",
+      "detail": "{'mutant': 'flip_m48_entry', 'status': 'KILLED_RUNTIME', 'rc': 1}"
+    },
+    {
+      "id": "H0535",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "C11 mutation detail #2 verified KILLED",
+      "detail": "{'mutant': 'flip_q4_entry', 'status': 'KILLED_RUNTIME', 'rc': 1}"
+    },
+    {
+      "id": "H0536",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "C11 mutation detail #3 verified KILLED",
+      "detail": "{'mutant': 'corrupt_ld_check', 'status': 'KILLED_RUNTIME', 'rc': 1}"
+    },
+    {
+      "id": "H0537",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "C11 mutation detail #4 verified KILLED",
+      "detail": "{'mutant': 'corrupt_r5_formula', 'status': 'KILLED_RUNTIME', 'rc': 1}"
+    },
+    {
+      "id": "H0538",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "C11 mutation detail #5 verified KILLED",
+      "detail": "{'mutant': 'corrupt_f11_formula', 'status': 'KILLED_RUNTIME', 'rc': 1}"
+    },
+    {
+      "id": "H0539",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "C11 mutation detail #6 verified KILLED",
+      "detail": "{'mutant': 'corrupt_bad_laver_init', 'status': 'KILLED_RUNTIME', 'rc': 1}"
+    },
+    {
+      "id": "H0548",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "bug",
+      "title": "zig/verify_sd.zig verifies Bad Laver, Q4, R5, F11, and M_{48,9}",
+      "detail": "all tracks present"
+    },
+    {
+      "id": "H0557",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "dilemma",
+      "title": "Eshkol missing local interpreter honestly disclosed in polyglot report & LIMITATIONS.md",
+      "detail": "honest disclosure"
+    },
+    {
+      "id": "H0576",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "issue",
+      "title": "Python SPDX header & LF hygiene: python/emit_lean_atlas.py",
+      "detail": "SPDX + LF"
+    },
+    {
+      "id": "H0583",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "issue",
+      "title": "Python SPDX header & LF hygiene: scripts/verify_six_kernels.py",
+      "detail": "SPDX + LF"
+    },
+    {
+      "id": "H0587",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "Python mutation detail #1 verified KILLED",
+      "detail": "{'mutant': 'flip_shelf_eq', 'status': 'KILLED', 'rc': 1}"
+    },
+    {
+      "id": "H0588",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "Python mutation detail #2 verified KILLED",
+      "detail": "{'mutant': 'corrupt_m48_cell', 'status': 'KILLED', 'rc': 1}"
+    },
+    {
+      "id": "H0589",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "Python mutation detail #3 verified KILLED",
+      "detail": "{'mutant': 'corrupt_q4_cell', 'status': 'KILLED', 'rc': 1}"
+    },
+    {
+      "id": "H0590",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "Python mutation detail #4 verified KILLED",
+      "detail": "{'mutant': 'corrupt_true_count', 'status': 'KILLED', 'rc': 1}"
+    },
+    {
+      "id": "H0591",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "Python mutation detail #5 verified KILLED",
+      "detail": "{'mutant': 'corrupt_laver_init', 'status': 'KILLED', 'rc': 1}"
+    },
+    {
+      "id": "H0592",
+      "domain": "D06: Polyglot Native & Reference Differential Verification",
+      "r7_class": "hole",
+      "title": "Python mutation detail #6 verified KILLED",
+      "detail": "{'mutant': 'corrupt_r5_coeff', 'status': 'KILLED', 'rc': 1}"
+    },
+    {
+      "id": "H0604",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "issue",
+      "title": "REUSE.toml covers third_party/moonlab under MIT",
+      "detail": "moonlab in REUSE.toml"
+    },
+    {
+      "id": "H0609",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "issue",
+      "title": "REUSE.toml covers third_party/qgtl under MIT",
+      "detail": "qgtl in REUSE.toml"
+    },
+    {
+      "id": "H0611",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "issue",
+      "title": "third_party/qrng/ directory exists and is non-empty",
+      "detail": "qrng"
+    },
+    {
+      "id": "H0612",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "issue",
+      "title": "third_party/qrng/LICENSE MIT license file present",
+      "detail": "MIT license present"
+    },
+    {
+      "id": "H0613",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "issue",
+      "title": "THIRD_PARTY_NOTICES.md attributes third_party/qrng",
+      "detail": "qrng attributed"
+    },
+    {
+      "id": "H0614",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "issue",
+      "title": "REUSE.toml covers third_party/qrng under MIT",
+      "detail": "qrng in REUSE.toml"
+    },
+    {
+      "id": "H0666",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #01 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0667",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #02 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0668",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #03 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0669",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #04 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0670",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #05 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0671",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #06 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0672",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #07 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0673",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #08 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0674",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #09 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0675",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #10 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0676",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #11 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0677",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #12 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0678",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #13 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0679",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #14 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0680",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "concern",
+      "title": "QGTL Fubini-Study geodesic sample #15 accurate within 1e-7",
+      "detail": "EXCEPTION: KeyError: 'g_tt'"
+    },
+    {
+      "id": "H0681",
+      "domain": "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)",
+      "r7_class": "error",
+      "title": "QRNG report status == PASS",
+      "detail": "{'engine': 'qrng-c11-mixer', 'honest_label': 'Deterministic classical 64-bit mixer (NOT quantum randomness)', 'seed': 2026, 'first5': ['e25aada802f76bc6', '7af75fe4343cbf15', 'fb2a7ef1f5b290b2', '15f2b4968ccc6e80', 'cf757c5761648a52'], 'kat_passed': True, 'm_e48_n9_random_checks': 100000}"
+    },
+    {
+      "id": "H0710",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "gap",
+      "title": "Every entry in paper/references.bib is cited in paper/main.tex (zero orphan refs)",
+      "detail": "uncited=['dehornoy1996']"
+    },
+    {
+      "id": "H0713",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "issue",
+      "title": "paper/main.tex uses LF line endings",
+      "detail": "LF"
+    },
+    {
+      "id": "H0715",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "conflict",
+      "title": "paper/main.tex reports exact 12,733 Lean theorems",
+      "detail": "12,733"
+    },
+    {
+      "id": "H0717",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "conflict",
+      "title": "paper/main.tex reports exact 168,100 finite pairs",
+      "detail": "168,100"
+    },
+    {
+      "id": "H0718",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "conflict",
+      "title": "paper/main.tex reports exact 69,069 finite TRUE pairs",
+      "detail": "69,069"
+    },
+    {
+      "id": "H0719",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "conflict",
+      "title": "paper/main.tex reports exact 99,031 finite FALSE pairs",
+      "detail": "99,031"
+    },
+    {
+      "id": "H0720",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "conflict",
+      "title": "paper/main.tex reports exact 69,053 general TRUE pairs",
+      "detail": "69,053"
+    },
+    {
+      "id": "H0726",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "conflict",
+      "title": "paper/main.tex reports exact 10,816 quotient matrix theorems",
+      "detail": "10,816"
+    },
+    {
+      "id": "H0727",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "conflict",
+      "title": "paper/main.tex reports exact 71,822 con-leche/con-ron declarations",
+      "detail": "71,822"
+    },
+    {
+      "id": "H0778",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "conflict",
+      "title": "Paper data file referenced by paper/main.tex: paper/data/model_orders.dat",
+      "detail": "model_orders.dat"
+    },
+    {
+      "id": "H0799",
+      "domain": "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist",
+      "r7_class": "issue",
+      "title": "Zero leftover build clutter in paper/ directory",
+      "detail": "clean paper/"
+    },
+    {
+      "id": "H0820",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "index.html includes ARIA role landmarks",
+      "detail": "FAILED"
+    },
+    {
+      "id": "H0831",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "style.css honors prefers-reduced-motion media query",
+      "detail": "FAILED"
+    },
+    {
+      "id": "H0843",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "SVG accessibility <title> element: docs/media/fig1_chiral_atlas_structure.svg",
+      "detail": "<title> present"
+    },
+    {
+      "id": "H0844",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "SVG accessibility <desc> or aria-label: docs/media/fig1_chiral_atlas_structure.svg",
+      "detail": "accessible description"
+    },
+    {
+      "id": "H0849",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "error",
+      "title": "SVG well-formed XML: docs/media/fig2_bad_laver_2adic_bands.svg",
+      "detail": "not well-formed (invalid token): line 148, column 84"
+    },
+    {
+      "id": "H0851",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "SVG accessibility <title> element: docs/media/fig2_bad_laver_2adic_bands.svg",
+      "detail": "<title> present"
+    },
+    {
+      "id": "H0852",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "SVG accessibility <desc> or aria-label: docs/media/fig2_bad_laver_2adic_bands.svg",
+      "detail": "accessible description"
+    },
+    {
+      "id": "H0857",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "error",
+      "title": "SVG well-formed XML: docs/media/fig3_five_track_architecture.svg",
+      "detail": "not well-formed (invalid token): line 13, column 90"
+    },
+    {
+      "id": "H0859",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "SVG accessibility <title> element: docs/media/fig3_five_track_architecture.svg",
+      "detail": "<title> present"
+    },
+    {
+      "id": "H0860",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "SVG accessibility <desc> or aria-label: docs/media/fig3_five_track_architecture.svg",
+      "detail": "accessible description"
+    },
+    {
+      "id": "H0867",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "SVG accessibility <title> element: docs/media/fig4_qybe_qgtl_geodesic.svg",
+      "detail": "<title> present"
+    },
+    {
+      "id": "H0868",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "SVG accessibility <desc> or aria-label: docs/media/fig4_qybe_qgtl_geodesic.svg",
+      "detail": "accessible description"
+    },
+    {
+      "id": "H0875",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "SVG accessibility <title> element: docs/media/social-preview.svg",
+      "detail": "<title> present"
+    },
+    {
+      "id": "H0876",
+      "domain": "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity",
+      "r7_class": "issue",
+      "title": "SVG accessibility <desc> or aria-label: docs/media/social-preview.svg",
+      "detail": "accessible description"
+    },
+    {
+      "id": "H0963",
+      "domain": "D10: Build Standard v1.2.0, Legal Hygiene & Cryptographic Integrity",
+      "r7_class": "gap",
+      "title": "Zero unfilled TODO(fill) or {{PLACEHOLDER}} markers across repo",
+      "detail": "Unfilled placeholder in HARDENING_INDEX.md"
+    },
+    {
+      "id": "H0967",
+      "domain": "D10: Build Standard v1.2.0, Legal Hygiene & Cryptographic Integrity",
+      "r7_class": "bug",
+      "title": "Zero stale MCISQLS / qls references across entire repository",
+      "detail": "HARDENING_INDEX.md"
+    },
+    {
+      "id": "H0969",
+      "domain": "D10: Build Standard v1.2.0, Legal Hygiene & Cryptographic Integrity",
+      "r7_class": "dilemma",
+      "title": "Preprint Not Peer Reviewed status explicitly stated in CLAIMS.md",
+      "detail": "stated"
+    },
+    {
+      "id": "H0981",
+      "domain": "D10: Build Standard v1.2.0, Legal Hygiene & Cryptographic Integrity",
+      "r7_class": "gap",
+      "title": "Documentation artifact complete & non-empty: docs/adr/0002-honest-verification-boundaries-and-classical-stack.md",
+      "detail": "0 bytes"
+    },
+    {
+      "id": "H0995",
+      "domain": "D10: Build Standard v1.2.0, Legal Hygiene & Cryptographic Integrity",
+      "r7_class": "gap",
+      "title": "justfile exposes one-word 'verify' task recipe",
+      "detail": "recipe verify"
+    }
+  ]
+}

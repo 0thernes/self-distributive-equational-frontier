@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-label="Figure 4: Classical QGTL Fubini-Study metric error along nonMedialQ4 braid geodesic" font-family="DejaVu Sans, Arial, sans-serif">
+<title>Figure 4: Classical QGTL Fubini-Study Metric Error Along nonMedialQ4 Braid Geodesic</title>
+<desc>Classical CPU simulation plot showing numerical error of the QGTL Fubini-Study metric g_theta_theta relative to the analytic constant 1/4 along a nonMedialQ4 braid geodesic, remaining below 6.86e-9 across theta in [0, pi].</desc>
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="20" y="28" font-size="14.5" font-weight="bold" fill="#1F2933">Figure 4: Classical QGTL Fubini–Study Metric Error |g_θθ^QGTL − 1/4| Along nonMedialQ4 Braid Geodesic</text>
+<text x="20" y="46" font-size="10.5" fill="#D55E00">Classical CPU Simulation (Outside Lean Trust Base) · Moonlab 6-Qubit QYBE max err = 0.00e+00 vs Tampered = 0.6554</text>
+<line x1="78.0" y1="290.0" x2="850.0" y2="290.0" stroke="#D9E2EC" stroke-width="0.9"/>
+<text x="70.0" y="294.0" font-size="10" text-anchor="end" fill="#1F2933">0×10⁻⁹</text>
+<line x1="78.0" y1="244.4" x2="850.0" y2="244.4" stroke="#D9E2EC" stroke-width="0.9"/>
+<text x="70.0" y="248.4" font-size="10" text-anchor="end" fill="#1F2933">2×10⁻⁹</text>
+<line x1="78.0" y1="198.8" x2="850.0" y2="198.8" stroke="#D9E2EC" stroke-width="0.9"/>
+<text x="70.0" y="202.8" font-size="10" text-anchor="end" fill="#1F2933">4×10⁻⁹</text>
+<line x1="78.0" y1="153.2" x2="850.0" y2="153.2" stroke="#D9E2EC" stroke-width="0.9"/>
+<text x="70.0" y="157.2" font-size="10" text-anchor="end" fill="#1F2933">6×10⁻⁹</text>
+<line x1="78.0" y1="107.6" x2="850.0" y2="107.6" stroke="#D9E2EC" stroke-width="0.9"/>
+<text x="70.0" y="111.6" font-size="10" text-anchor="end" fill="#1F2933">8×10⁻⁹</text>
+<line x1="78.0" y1="62.0" x2="850.0" y2="62.0" stroke="#D9E2EC" stroke-width="0.9"/>
+<text x="70.0" y="66.0" font-size="10" text-anchor="end" fill="#1F2933">10×10⁻⁹</text>
+<line x1="78.0" y1="62.0" x2="78.0" y2="290.0" stroke="#D9E2EC" stroke-width="0.8"/>
+<text x="78.0" y="308.0" font-size="10.5" text-anchor="middle" fill="#1F2933">0</text>
+<line x1="271.0" y1="62.0" x2="271.0" y2="290.0" stroke="#D9E2EC" stroke-width="0.8"/>
+<text x="271.0" y="308.0" font-size="10.5" text-anchor="middle" fill="#1F2933">π/4</text>
+<line x1="464.0" y1="62.0" x2="464.0" y2="290.0" stroke="#D9E2EC" stroke-width="0.8"/>
+<text x="464.0" y="308.0" font-size="10.5" text-anchor="middle" fill="#1F2933">π/2</text>
+<line x1="657.0" y1="62.0" x2="657.0" y2="290.0" stroke="#D9E2EC" stroke-width="0.8"/>
+<text x="657.0" y="308.0" font-size="10.5" text-anchor="middle" fill="#1F2933">3π/4</text>
+<line x1="850.0" y1="62.0" x2="850.0" y2="290.0" stroke="#D9E2EC" stroke-width="0.8"/>
+<text x="850.0" y="308.0" font-size="10.5" text-anchor="middle" fill="#1F2933">π</text>
+<rect x="78.0" y="62.0" width="772.0" height="228.0" fill="none" stroke="#1F2933" stroke-width="1.2"/>
+<polyline fill="none" stroke="#0072B2" stroke-width="2" points="78.0,132.7 116.6,260.4 155.2,260.4 193.8,260.4 232.4,132.7 271.0,132.7 309.6,194.2 348.2,260.4 386.8,260.4 425.4,260.4 464.0,260.4 502.6,260.4 541.2,260.4 579.8,194.2 618.4,260.4 657.0,260.4 695.6,132.7 734.2,260.4 772.8,132.7 811.4,132.7 850.0,194.2"/>
+<circle cx="78.0" cy="132.7" r="4" fill="#D55E00"/>
+<circle cx="116.6" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="155.2" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="193.8" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="232.4" cy="132.7" r="4" fill="#D55E00"/>
+<circle cx="271.0" cy="132.7" r="4" fill="#D55E00"/>
+<circle cx="309.6" cy="194.2" r="4" fill="#D55E00"/>
+<circle cx="348.2" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="386.8" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="425.4" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="464.0" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="502.6" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="541.2" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="579.8" cy="194.2" r="4" fill="#D55E00"/>
+<circle cx="618.4" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="657.0" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="695.6" cy="132.7" r="4" fill="#D55E00"/>
+<circle cx="734.2" cy="260.4" r="4" fill="#D55E00"/>
+<circle cx="772.8" cy="132.7" r="4" fill="#D55E00"/>
+<circle cx="811.4" cy="132.7" r="4" fill="#D55E00"/>
+<circle cx="850.0" cy="194.2" r="4" fill="#D55E00"/>
+<text x="464" y="335" font-size="11" text-anchor="middle" fill="#1F2933">Braid Geodesic Parameter θ ∈ [0, π] (120/120 braided basis rays strictly orthogonal at π/2)</text>
+<text x="18" y="180" font-size="11" text-anchor="middle" transform="rotate(-90 18 180)" fill="#1F2933">|g_θθ^QGTL − 1/4| (×10⁻⁹)</text>
+</svg>

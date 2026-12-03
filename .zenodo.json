@@ -1,0 +1,24 @@
+{
+  "title": "The Chiral Self-Distributive Equational Universe: Exhaustive 410x410 Finite-Shelf Atlas, 2-Adic Bad Laver Bounds, Yang-Baxter Bridges, and Finite-versus-Infinite Separation",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "description": "Independent Research Preprint (Not Peer Reviewed) and zero-Mathlib Lean 4.35.0 formalization (12,733 individually named theorems, 6/6 independent kernels verified) covering the exhaustive 410x410 chiral order-<=3 finite-shelf equational atlas (104 finite classes, 36 irreducible shelves up to order-9 M_48,9), Bad Laver 2-adic exact-LD lower bounds f(m*2^k) >= 2/m, zero-axiom Yang-Baxter & skew left brace biconditionals, constructive Jezek-Dehornoy finite-vs-infinite separation, and the LD + E677 -> E255 bridge. Autonomous AI assistance disclosed in full.",
+  "keywords": [
+    "left self-distributivity",
+    "Laver tables",
+    "quandles",
+    "Yang-Baxter equation",
+    "skew left braces",
+    "Lean 4",
+    "formal verification"
+  ]
+}

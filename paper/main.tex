@@ -1,0 +1,897 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.}
+\usepackage[colorlinks=true,linkcolor=oiblue,citecolor=oigreen,urlcolor=oiblue]{hyperref}
+
+% Okabe-Ito colorblind-safe academic palette
+\definecolor{oiblue}{HTML}{0072B2}
+\definecolor{oisky}{HTML}{56B4E9}
+\definecolor{oivermilion}{HTML}{D55E00}
+\definecolor{oiorange}{HTML}{E69F00}
+\definecolor{oigreen}{HTML}{009E73}
+\definecolor{oipurple}{HTML}{CC79A7}
+\definecolor{oidark}{HTML}{1F2933}
+\definecolor{oigrid}{HTML}{D9E2EC}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\op}{\triangleright}
+\newcommand{\rop}{\triangleleft}
+\newcommand{\LD}{\mathsf{LD}}
+\newcommand{\RD}{\mathsf{RD}}
+\newcommand{\QYBE}{\mathsf{QYBE}}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\impall}{\Rightarrow_{\mathrm{all}}}
+\newcommand{\impfin}{\Rightarrow_{\mathrm{fin}}}
+\newcommand{\nimpfin}{\not\Rightarrow_{\mathrm{fin}}}
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+
+\title[The Chiral Self-Distributive Equational Universe]{%
+  The Chiral Self-Distributive Equational Universe:\\
+  Exhaustive $410 \times 410$ Finite-Shelf Atlas,\\
+  $2$-Adic Bad Laver Bounds, Yang--Baxter Bridges,\\
+  and Finite-versus-Infinite Separation}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 3, 2026 \\ \smallskip
+  \textsc{Independent Research Preprint --- Not Peer Reviewed}}
+
+\keywords{Left self-distributivity, shelves, racks, quandles, Laver tables,
+  Bad Laver tables, set-theoretic Quantum Yang--Baxter equation, skew left braces,
+  zeropotent groupoids, formal verification, Lean 4}
+\subjclass[2020]{08B05, 20N02, 16T25, 03B35, 57K12}
+
+\begin{document}
+
+\begin{abstract}
+Left self-distributivity, $x \op (y \op z) = (x \op y) \op (x \op z)$ ($\LD$),
+breaks left--right magma chirality and unifies braid group orderings, knot quandles,
+set-theoretic solutions of the Quantum Yang--Baxter Equation ($\QYBE$), and classical
+Laver tables arising from rank-into-rank large-cardinal embeddings. We present a
+machine-checked synthesis across five interlocked tracks in a single zero-Mathlib
+Lean~4.35.0 formalization comprising $12{,}733$ individually named theorems ($73{,}259$
+exported declarations), independently verified by six distinct Lean kernels
+(\code{lean --wfail}, \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh},
+\code{con-leche --verified}, \code{con-ron --verified}, and \code{nanoda_bin}) with
+zero \code{sorryAx}, zero \code{native_decide}, and zero \code{Classical.choice} on
+Tracks~1, 3, and~4.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Chiral Order-$\le 3$ Finite-Shelf Atlas:} Removing op-reversal symmetry
+  yields exactly $410$ canonical chiral binary magma identities of order $\le 3$.
+  We resolve $100.000\%$ of all $410 \times 410 = 168{,}100$ finite-shelf implication
+  pairs ($69{,}069$ \textsc{true}, $99{,}031$ \textsc{false}, $0$ \textsc{open}),
+  collapsing the finite theory onto $104$ equivalence classes ($243$ Hasse covers,
+  $855$ atomic proofs, $10{,}816$ named quotient theorems) separated by a minimal
+  irreducible basis of $36$ finite shelves of orders $2$ through $9$, culminating in
+  a CaDiCaL-discovered exact minimum-order-$9$ shelf $M_{48,9}$ refuting
+  $E_{48} \impfin E_{374}$.
+\item \textbf{Classical and Bad Laver Tables $S_n$:} Beyond kernel-certifying
+  $A_1,\dots,A_4$, we prove that every odd Bad Laver table $S_n$ ($n \ge 3$) fails
+  $\LD$ at $(n-3,n-1,0)$, establish a period-complete divisibility homomorphism
+  $S_{mq} \twoheadrightarrow S_q$, and prove a universal $2$-adic exact-$\LD$ tail
+  transfer theorem guaranteeing $f(m \cdot 2^k) \ge 2/m$ (in particular
+  $f(3 \cdot 2^k) \ge 2/3$) for every $m \ge 2$ and $k \in \{0,1,2,3\}$.
+\item \textbf{Yang--Baxter and Skew Left Brace Bridges:} We prove exact zero-axiom
+  (\code{[]}) biconditionals linking shelves, racks, and quandles to set-theoretic
+  $\QYBE$ solutions, formalize the Guarnieri--Vendramin skew left brace $\QYBE$ theorem,
+  and exhibit a minimal order-$4$ non-medial involutory quandle $Q_4$.
+\item \textbf{Finite-versus-Infinite Separation:} Using constructive finite Pigeonhole
+  without \code{Classical.choice}, we generalize Je\v{z}ek's 1997 theorem from
+  zeropotent shelves ($E_{367}$) to $E_{316}$ ($x \op x = y \op (y \op z) \impfin E_{320}$),
+  matching Dehornoy's 1998 infinite countermodel to pinpoint the exact $104$-versus-$105$
+  class split ($12$ cited infinite separations plus $4$ strictly isolated infinite-only
+  open pairs $E_{371} \Rightarrow^? \{E_{310},E_{313},E_{317},E_{320}\}$), alongside
+  explicit infinite $\mathbb{N}$-shift and $\mathbb{Z}$-dyadic countermodels.
+\item \textbf{Bridge to Open Finite $E_{677} \Rightarrow E_{255}$:} We prove with zero
+  axioms (\code{[]}) that every $\LD + E_{677}$ magma (finite or infinite) is idempotent
+  and satisfies $E_{255}$ (non-vacuously witnessed by $R_5$ and non-involutory $F_{11}$),
+  and prove an unconditional finite reduction of unrestricted $E_{677} \impfin E_{255}$
+  to right-fixed-point existence while explicitly leaving the unrestricted finite
+  conjecture open.
+\end{enumerate}
+
+All formal claims are cross-checked by zero-dependency Rust (\texttt{\#![forbid(unsafe\_code)]}),
+Zig, strict ISO~C11 (with $100{,}000$-iteration fuzzing and $100\%$ mutation kill),
+\code{constexpr} C++20, dual-ABI x86-64 assembly, and Python oracles. A classical
+CPU quantum-information companion (Moonlab WASM, QGTL, and QRNG; strictly outside the
+Lean trust base) simulates $Q_4$ as a $6$-qubit unitary Yang--Baxter braid operator.
+\end{abstract}
+
+\maketitle
+
+% =============================================================================
+\section{Introduction and Verification Boundaries}
+\label{sec:intro}
+% =============================================================================
+
+A \emph{magma} is a set $M$ equipped with a single binary operation $\op : M \times M \to M$.
+When $\op$ satisfies the \emph{left self-distributive law}
+\begin{equation}
+  \label{eq:ld}
+  \forall x, y, z \in M,\qquad x \op (y \op z) = (x \op y) \op (x \op z),
+  \tag{$\LD$}
+\end{equation}
+the pair $(M, \op)$ is called a \emph{left shelf} (or simply a \emph{shelf}).
+Unlike associativity or commutativity, left self-distributivity is inherently
+\emph{chiral}: reversing the argument order to $x \op^{\mathrm{op}} y := y \op x$
+transforms~\eqref{eq:ld} into the strictly inequivalent right self-distributive law
+$(x \op y) \op z = (x \op z) \op (y \op z)$ ($\RD$). Despite its syntactic simplicity,
+$\LD$ sits at the confluence of four deep branches of modern mathematics:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Set theory and large cardinals:} Laver~\cite{laver1992,laver1995}
+    discovered finite left self-distributive tables $A_k$ of order $2^k$ inside the
+    algebra of elementary embeddings $j : V_\lambda \to V_\lambda$, whose first-row
+    periods grow faster than any primitive recursive function~\cite{dougherty1993}
+    under a rank-into-rank axiom ($I_3$).
+  \item \emph{Low-dimensional topology and braid groups:} Dehornoy~\cite{dehornoy1994,dehornoy1996,dehornoy2000}
+    used free left distributive systems to establish the linear orderability of Artin
+    braid groups $B_n$, while Joyce~\cite{joyce1982}, Matveev~\cite{matveev1984}, and
+    Brieskorn~\cite{brieskorn1988} showed that idempotent left-bijective shelves
+    (\emph{quandles}) classify knots up to ambient isotopy.
+  \item \emph{Mathematical physics and quantum groups:} Following Drinfeld's
+    program~\cite{drinfeld1992}, Etingof--Schedler--Soloviev~\cite{etingof1999},
+    Rump~\cite{rump2007}, and Guarnieri--Vendramin~\cite{guarnieri2017} connected
+    racks, quandles, and skew left braces directly to set-theoretic solutions of the
+    Quantum Yang--Baxter Equation ($\QYBE$).
+  \item \emph{Automated reasoning and equational logic:} Large-scale implication
+    atlases such as the Equational Theories Project~\cite{etp2025} map general magma
+    implications modulo op-reversal symmetry, yet leave open both the chiral
+    implication landscape modulo $\LD$ and specific finite-magma problems such as
+    $E_{677} \impfin E_{255}$.
+\end{itemize}
+
+This preprint develops a unified, formally verified treatment of all five frontiers
+within a single zero-Mathlib Lean~4.35.0 codebase (\code{SelfDistributive},
+$12{,}733$ named theorems). In strict adherence to independent research integrity
+standards, Table~\ref{tab:boundaries} separates machine-checked kernel theorems from
+classical polyglot companions, cited literature results, and genuinely open problems.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Honest verification boundaries across all five tracks and auxiliary engines.}
+  \label{tab:boundaries}
+  \footnotesize
+  \begin{tabular}{@{}%
+    >{\raggedright\arraybackslash}p{3.6cm}%
+    >{\raggedright\arraybackslash}p{2.9cm}%
+    >{\raggedright\arraybackslash}p{8.5cm}@{}}
+    \toprule
+    \textbf{Result / Artifact} & \textbf{Status} & \textbf{Exact Scope \& Axioms / Boundary} \\
+    \midrule
+    Track 1: $410 \times 410$ finite chiral $\LD$ atlas & \code{VERIFIED_KERNEL} &
+      $168{,}100 / 168{,}100$ finite pairs ($69{,}069$ \textsc{true}, $99{,}031$ \textsc{false}, $0$ \textsc{open});
+      $104$ classes; $36$ models up to $M_{48,9}$; axioms \code{[propext, Quot.sound]} ($0$ \code{Classical.choice}). \\
+    Track 2: Classical \& Bad Laver $S_n$ theorems & \code{VERIFIED_KERNEL} &
+      $A_1,\dots,A_4$, odd $S_n$ impossibility ($n \ge 3$), $S_{mq} \twoheadrightarrow S_q$,
+      and $f(m \cdot 2^k) \ge 2/m$ ($k \le 3$); standard core \code{[propext, Classical.choice, Quot.sound]}. \\
+    Track 3: $\QYBE$, Skew Left Braces, minimal $Q_4$ & \code{VERIFIED_KERNEL} &
+      Exact biconditionals, Guarnieri--Vendramin $\QYBE$, and order-$4$ non-medial $Q_4$;
+      strictly \code{[]} (\textbf{zero axioms}). \\
+    Track 4: Generalized Je\v{z}ek collapse \& $\mathbb{N}/\mathbb{Z}$ models & \code{VERIFIED_KERNEL} &
+      Constructive Pigeonhole $E_{316}/E_{367} \impfin E_{320}/E_{313}$ plus infinite shift
+      \& dyadic countermodels; axioms \code{[propext, Quot.sound]} ($0$ \code{Classical.choice}). \\
+    Track 4 (infinite half): $E_{316},E_{367} \not\impall E_{313}$ & \code{LITERATURE_CITED} &
+      $12$ of $168{,}100$ unrestricted pairs refuted in infinite free zeropotent $\LD$-groupoids
+      by Dehornoy~\cite{dehornoy1998}; \emph{not} formalized inside Lean. \\
+    Track 4 (infinite open): $\LD + E_{371} \Rightarrow^? E_{313}$ & \code{OPEN_INFINITE} &
+      $4$ of $168{,}100$ unrestricted pairs ($E_{371} \Rightarrow \{E_{310},E_{313},E_{317},E_{320}\}$);
+      proved \textsc{true} for all finite shelves, open for infinite shelves. \\
+    Track 5: $\LD + E_{677} \Rightarrow \mathrm{Idem} \wedge E_{255}$ & \code{VERIFIED_KERNEL} &
+      Holds for all (finite or infinite) shelves with \code{[]} zero axioms; non-vacuous via
+      $R_5$ and $F_{11}$; unrestricted finite reduction also kernel-checked. \\
+    Track 5 (parent): Finite $E_{677} \impfin E_{255}$ & \code{OPEN_FRONTIER} &
+      Unrestricted finite conjecture (without $\LD$) remains \textbf{open}; CaDiCaL SAT confirms
+      no countermodel of order $n \le 6$; $0 / 1{,}900$ Mega-Atlas grand problems retired. \\
+    Rust, Zig, C11, C++20, ASM, Moonlab, QGTL, QRNG & \code{CLASSICAL_AUX} &
+      Differential verifiers and classical CPU quantum-braiding simulations strictly
+      \emph{outside} the Lean~4.35.0 formal proof trust base; no quantum hardware. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+% =============================================================================
+\section{Track 1: The Exhaustive $410 \times 410$ Chiral Order-$\le 3$ LD Atlas}
+\label{sec:track1}
+% =============================================================================
+
+\subsection{Canonical Chiral Equation Enumeration}
+
+\begin{definition}[Order and Chiral Canonical Form]
+The \emph{order} of a binary magma identity $s = t$ is the total number of occurrences
+of the binary operator $\op$ appearing in $s$ and $t$ combined. Two identities are
+\emph{chirally equivalent} if one is obtained from the other by bijective variable
+renaming and optional equation symmetry ($s = t \leftrightarrow t = s$), \emph{without}
+allowing left--right operator reversal ($x \op y \mapsto y \op x$).
+\end{definition}
+
+Because~\eqref{eq:ld} breaks left--right symmetry (verified explicitly in
+\code{AdversarialTests.refute_ld_implies_rd}, where $A_2$ is a $4$-element left shelf
+violating $\RD$ at $(0,1,0)$), op-reversal symmetry is invalid in the variety of left
+shelves. Enumerating all non-trivial chiral canonical identities of order $0, 1, 2, 3$
+together with the tautology $E_0 : x = x$ yields exactly $410$ canonical identities
+$E_0, E_1, \dots, E_{409}$ (by order: $2$ of order $0$, $4$ of order $1$, $38$ of order $2$,
+and $366$ of order $3$), defined literally in \code{SelfDistributive.Equations}.
+
+\subsection{Complete Resolution of All $168{,}100$ Finite-Shelf Pairs}
+
+For identities $P, Q$, write $P \impall Q$ if every shelf $(M, \op)$ satisfying $P$
+satisfies $Q$, and $P \impfin Q$ if every \emph{finite} shelf $(\Fin\,n, \op)$ satisfying
+$P$ satisfies $Q$.
+
+\begin{theorem}[Complete $410 \times 410$ Finite-Shelf Chiral Atlas --- \code{master_410x410_finite_complete}]
+\label{thm:atlas}
+Let $\{E_i\}_{i=0}^{409}$ be the complete list of canonical chiral binary magma equations
+of order $\le 3$. There exists a computable Boolean matrix
+$T_{\mathrm{fin}} : \Fin\,410 \times \Fin\,410 \to \mathrm{Bool}$ such that for every
+$(i, j) \in \Fin\,410 \times \Fin\,410$:
+\[
+  T_{\mathrm{fin}}(i, j) = \mathrm{true} \iff E_i \impfin E_j,
+\]
+with exact partition
+\[
+  |\{(i,j) : E_i \impfin E_j\}| = 69{,}069, \qquad
+  |\{(i,j) : E_i \nimpfin E_j\}| = 99{,}031, \qquad
+  69{,}069 + 99{,}031 = 168{,}100.
+\]
+Moreover:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Under mutual finite-shelf equivalence, the $410$ identities partition into
+    exactly $104$ equivalence classes $C_0, \dots, C_{103}$, whose Hasse diagram
+    (transitive reduction) has exactly $243$ covering edges ($1{,}173$ true and
+    $9{,}643$ false pairs in the $104 \times 104 = 10{,}816$-pair quotient poset).
+  \item Every one of the $99{,}031$ false finite-shelf pairs is refuted by a minimal,
+    strictly irreducible basis of exactly $36$ finite shelves of orders $2$ through $9$
+    (order distribution: six of order $2$, ten of order $3$, six of order $4$,
+    seven of order $5$, one of order $6$, three of order $7$, two of order $8$, and
+    one of order $9$).
+  \item Every one of the $69{,}069$ true finite-shelf pairs follows by transitive
+    composition from $855$ atomic implications ($612$ within-class star edges plus
+    $243$ Hasse covering edges): $853$ hold in \emph{all} shelves (proved via
+    $816$ pure term-mode Knuth--Bendix paramodulation traces, $25$ ground BFS
+    transitivity chains, and $12$ zero-axiom algebraic proofs in \code{HardEdges}),
+    while the remaining $2$ atomic edges ($E_{316} \impfin E_{313}$ and
+    $E_{367} \impfin E_{313}$) hold in all finite shelves via Theorem~\ref{thm:jezek}.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[c]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        ybar,
+        width=\textwidth,
+        height=5.6cm,
+        bar width=11pt,
+        ymin=0, ymax=11.5,
+        xlabel={Finite Shelf Order $n$},
+        ylabel={Irreducible Model Count},
+        xtick={2,3,4,5,6,7,8,9},
+        ymajorgrids=true,
+        grid style={oigrid},
+        nodes near coords,
+        every node near coord/.append style={font=\scriptsize\bfseries},
+        tick label style={font=\footnotesize},
+        label style={font=\footnotesize},
+        title={(a) 36 Irreducible Separating Shelves},
+        title style={font=\footnotesize\bfseries}
+      ]
+        \addplot[fill=oiblue,draw=oidark] table[x=order,y=count,restrict x to domain=2:8] {data/model_orders.dat};
+        \addplot[fill=oivermilion,draw=oidark] table[x=order,y=count,restrict x to domain=9:9] {data/model_orders.dat};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.50\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{scope}[scale=0.95]
+        \fill[oigrid!35] (0,0) rectangle (4.992,4.992);
+        \input{data/quotient_heatmap.tex}
+        \draw[oidark,thick] (0,0) rectangle (4.992,4.992);
+        \node[font=\footnotesize\bfseries] at (2.496,5.32) {(b) $104 \times 104$ Quotient Poset Heatmap};
+        \node[font=\footnotesize] at (2.496,-0.38) {Conclusion Class $C_j$ ($E_1 \to E_0$)};
+        \node[font=\footnotesize,rotate=90] at (-0.42,2.496) {Premise Class $C_i$};
+      \end{scope}
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Structure of the complete $410 \times 410$ chiral order-$\le 3$ finite-shelf atlas.
+    (a)~Order distribution of the strictly irreducible basis of $36$ finite shelves, peaking
+    uniquely at the order-$9$ CaDiCaL countermodel $M_{48,9}$ (vermilion).
+    (b)~Topologically sorted $104 \times 104$ finite quotient implication matrix
+    ($1{,}173$ \textsc{true} blue cells, $9{,}643$ \textsc{false} light cells; $0$ open).}
+  \label{fig:atlas}
+\end{figure}
+\FloatBarrier
+
+\subsection{The Exact Order-9 Separation $E_{48} \nimpfin E_{374}$}
+
+Among all $168{,}100$ chiral order-$\le 3$ finite pairs, exactly one separation requires
+a finite shelf of order greater than $8$:
+\[
+  E_{48} : x = x \op (x \op (y \op x))
+  \quad\not\Rightarrow_{\mathrm{fin}}\quad
+  E_{374} : x \op y = (x \op x) \op y.
+\]
+Exhaustive CaDiCaL SAT encodings prove UNSAT for all shelf orders $n \in \{1,\dots,8\}$
+and return an exact order-$9$ shelf $M_{48,9}$ (\code{Models.model35Magma}, Table~\ref{tab:m48n9})
+that satisfies $\LD$ on all $9^3 = 729$ triples, satisfies $E_{48}$ on all $9^2 = 81$ pairs,
+and refutes $E_{374}$ at $(x, y) = (1, 3)$, where
+$1 \op 3 = 7 \neq 2 = 2 \op 3 = (1 \op 1) \op 3$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cayley table of the exact minimum-order-$9$ shelf $M_{48,9}$ proving $E_{48} \nimpfin E_{374}$.
+    Bold entries mark the concrete refutation witness $1 \op 3 = 7 \neq 2 = (1 \op 1) \op 3$.}
+  \label{tab:m48n9}
+  \small
+  \begin{tabular}{@{}c|ccccccccc@{}}
+    \toprule
+    $\op$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
+    \midrule
+    $0$ & $1$ & $2$ & $0$ & $2$ & $2$ & $1$ & $0$ & $0$ & $1$ \\
+    $1$ & $1$ & $\mathbf{2}$ & $0$ & $\mathbf{7}$ & $2$ & $4$ & $8$ & $0$ & $1$ \\
+    $2$ & $1$ & $2$ & $0$ & $\mathbf{2}$ & $2$ & $1$ & $0$ & $0$ & $1$ \\
+    $3$ & $3$ & $6$ & $5$ & $6$ & $6$ & $3$ & $5$ & $5$ & $3$ \\
+    $4$ & $4$ & $7$ & $8$ & $2$ & $7$ & $1$ & $0$ & $8$ & $4$ \\
+    $5$ & $3$ & $6$ & $5$ & $6$ & $6$ & $3$ & $5$ & $5$ & $3$ \\
+    $6$ & $3$ & $6$ & $5$ & $6$ & $6$ & $3$ & $5$ & $5$ & $3$ \\
+    $7$ & $4$ & $7$ & $8$ & $2$ & $7$ & $1$ & $0$ & $8$ & $4$ \\
+    $8$ & $4$ & $7$ & $8$ & $2$ & $7$ & $1$ & $0$ & $8$ & $4$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Deep Zero-Axiom Equational Proofs}
+
+Twelve atomic implications resist bounded Knuth--Bendix saturation because they require
+either \emph{left-identity bootstrapping} (e.g.\ $E_{233}, E_{285}, E_{245}$),
+\emph{non-linear self-feeding} ($E_{213}, E_{223} \Rightarrow E_{24}$, $E_{289} \Rightarrow E_{27}$),
+or deep $\LD$ commutator chains ($E_{223} \Rightarrow E_{311} \Rightarrow E_{30}$,
+$E_{204} \Rightarrow E_{22}$, $E_{370} \Rightarrow E_{320}$, $E_{393,395,396} \Rightarrow E_{40}$).
+Every one of these twelve proofs is formalized directly in \code{SelfDistributive.HardEdges}
+with strictly \code{[]} zero axioms. As a representative example, consider the unconditional
+$2$-line collapse of $E_{370}$ into $3$-triviality ($E_{320}$), which removes $E_{370}$ from
+the finite-vs-infinite boundary:
+
+\begin{proposition}[Unconditional $3$-Triviality of $\LD + E_{370}$ --- \code{e370_implies_3trivial}]
+In \emph{every} shelf $(M, \op)$ (finite or infinite) satisfying
+$E_{370} : x \op x = (y \op z) \op y$, every right-nested triple product is constant:
+$\forall x, a, b, c \in M,\; x \op x = a \op (b \op c)$.
+\end{proposition}
+\begin{proof}
+Setting $y = z = u$ in $E_{370}$ shows $x \op x = (u \op u) \op u$ is independent of $x$;
+denote this constant by $0$. Then $0 \op w = (w \op w) \op w = 0$ for all $w$, and
+$(a \op b) \op a = 0$ directly by $E_{370}$. Applying~\eqref{eq:ld} twice yields
+\[
+  a \op (b \op c)
+  = (a \op b) \op (a \op c)
+  = \bigl((a \op b) \op a\bigr) \op \bigl((a \op b) \op c\bigr)
+  = 0 \op \bigl((a \op b) \op c\bigr)
+  = 0 = x \op x.\qedhere
+\]
+\end{proof}
+
+% =============================================================================
+\section{Track 2: Classical and Bad Laver Tables $S_n$}
+\label{sec:track2}
+% =============================================================================
+
+\begin{definition}[Generalized / Bad Laver Table $S_n$]
+For any integer $n \ge 1$, the \emph{Bad Laver table} $S_n$ on $\{0, 1, \dots, n-1\}$
+(zero-indexed) is defined recursively from bottom row to top row by
+\[
+  (n - 1) \op y := y \bmod n, \qquad
+  x \op 0 := x + 1, \qquad
+  x \op (y + 1) := (x \op y) \op (x + 1) \quad (0 \le x < n - 1).
+\]
+When $n = 2^k$ is a power of two, $S_{2^k} = A_k$ is the \emph{classical Laver table}
+of order $2^k$~\cite{laver1992,dehornoy2000}. Define the \emph{exact-$\LD$ fraction}
+\[
+  f(n) := \frac{1}{n^3} \bigl|\{(x, y, z) \in \{0,\dots,n-1\}^3 : x \op (y \op z) = (x \op y) \op (x \op z)\}\bigr|.
+\]
+\end{definition}
+
+While classical Laver tables $A_k$ satisfy $f(2^k) = 1$, non-power-of-$2$ tables $S_n$
+exhibit striking $2$-adic banding in $f(n)$ (Figure~\ref{fig:badlaver}). We formalize
+three infinite-family structural theorems in \code{SelfDistributive.BadLaver}:
+
+\begin{theorem}[All-Odd Bad Laver Impossibility --- \code{badLaver_odd_not_ld}]
+\label{thm:odd-laver}
+For every odd integer $n \ge 3$, the Bad Laver table $S_n$ fails~\eqref{eq:ld} at the
+explicit triple $(x, y, z) = (n - 3, n - 1, 0)$:
+\[
+  (n - 3) \op \bigl((n - 1) \op 0\bigr) = n - 2 \;\neq\; n - 1 = \bigl((n - 3) \op (n - 1)\bigr) \op \bigl((n - 3) \op 0\bigr).
+\]
+Consequently, $f(n) < 1$ for every odd $n \ge 3$.
+\end{theorem}
+
+\begin{theorem}[Period-Complete Divisibility Homomorphism --- \code{badLaver_mod_hom}]
+\label{thm:mod-hom}
+Call $q \ge 1$ \emph{row-complete} if every row of $S_q$ hits the bottom element at column
+$q - 1$: $\forall a < q,\; S_q(a, q - 1) = q - 1$ (which holds for every classical Laver
+table $A_k$, $q = 2^k$). Whenever $q$ is row-complete and $m \ge 1$, reduction modulo $q$
+is a surjective magma homomorphism $S_{mq} \twoheadrightarrow S_q$:
+\[
+  \forall x < mq,\; \forall y \in \mathbb{N},\qquad S_{mq}(x, y) \bmod q = S_q(x \bmod q, y \bmod q).
+\]
+\end{theorem}
+
+\begin{remark}[Sharpness of Row-Completeness]
+Theorem~\ref{thm:mod-hom} fails if row-completeness is omitted: at $q = 3$, row $0$ of
+$S_3$ is $[1, 2, 1]$ (period $2 \nmid 3$), and $S_6(0, 2) \bmod 3 = 0 \neq 1 = S_3(0, 2)$.
+Formal proof engineering caught and isolated this exact necessary hypothesis.
+\end{remark}
+
+\begin{theorem}[Universal $2$-Adic Exact-$\LD$ Tail Transfer --- \code{badLaver_2adic_tail_exact_ld}]
+\label{thm:tail-transfer}
+Let $q \ge 1$ satisfy \code{LaverPairSpec q} (meaning $q$ is row-complete, $S_{2q}$ is an
+exact left shelf, and every non-bottom row of $S_{2q}$ has period dividing $q$; verified
+by kernel-certified tables \code{tblA0}--\code{tblA4} for $q \in \{1, 2, 4, 8\}$). Then for
+every integer $m \ge 2$ and every $x, y, z < mq$ with $x \ge (m - 2)q$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $S_{mq}((m-2)q + a, y) = (m-2)q + S_{2q}(a, y \bmod q)$ for all $a < 2q - 1$;
+  \item $S_{mq}(x, S_{mq}(y, z)) = S_{mq}(S_{mq}(x, y), S_{mq}(x, z))$ holds \emph{exactly}
+    for all $(y, z) \in \{0,\dots,mq-1\}^2$.
+\end{enumerate}
+Hence all bottom $2q$ rows of $S_{mq}$ are $100\%$ left self-distributive, giving the
+unconditional quantitative lower bound
+\[
+  f(mq) \ge \frac{2q}{mq} = \frac{2}{m}.
+\]
+In particular, instantiating $q = 2^k$ ($k \in \{0, 1, 2, 3\}$) yields
+$f(m \cdot 2^k) \ge 2/m$ for every $m \ge 2$, and setting $m = 3$ gives
+$f(3 \cdot 2^k) \ge \frac{2}{3}$ across $S_6, S_{12}, S_{24}, S_{48}$.
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.94\textwidth,
+      height=6.2cm,
+      xmin=0, xmax=98,
+      ymin=0.22, ymax=1.05,
+      xlabel={Bad Laver Table Order $n$ ($n = 1, \dots, 96$, verified in Rust)},
+      ylabel={Exact $\LD$ Fraction $f(n) = \mathrm{LD}(S_n)/n^3$},
+      xtick={0,8,16,24,32,40,48,56,64,72,80,88,96},
+      ytick={0.25,0.4,0.5,0.6667,0.8,1.0},
+      yticklabels={$0.25$,$0.40$,$0.50$,$\mathbf{2/3}$,$0.80$,$1.00$},
+      grid=both,
+      grid style={oigrid},
+      legend style={at={(0.5,-0.22)},anchor=north,legend columns=2,font=\footnotesize},
+      tick label style={font=\footnotesize},
+      label style={font=\small}
+    ]
+      \addplot[only marks,mark=*,mark size=2.4pt,color=oiblue] table {data/laver_pow2.dat};
+      \addlegendentry{Classical Laver $n = 2^k$ ($f(n) = 1$)}
+      \addplot[only marks,mark=triangle*,mark size=2.8pt,color=oivermilion] table {data/laver_band3.dat};
+      \addlegendentry{$n = 3 \cdot 2^k$ band (Theorem~\ref{thm:tail-transfer}: $f(n) \ge 2/3$)}
+      \addplot[only marks,mark=diamond*,mark size=2.1pt,color=oigreen] table {data/laver_even.dat};
+      \addlegendentry{General even $n = m \cdot 2^k$ ($f(n) \ge 2/m$)}
+      \addplot[only marks,mark=square*,mark size=1.7pt,color=oiorange] table {data/laver_odd.dat};
+      \addlegendentry{Odd $n \ge 3$ (Theorem~\ref{thm:odd-laver}: strictly $< 1$)}
+      \addplot[domain=0:98,dashed,thick,color=oivermilion,forget plot] {2/3};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Exact left self-distributivity fraction $f(n) = \mathrm{LD}(S_n)/n^3$ across
+    $n = 1, \dots, 96$. Every power of two hits $1.000$ ($A_0,\dots,A_6$), every odd
+    $n \ge 3$ sits strictly below $1$, and the $3 \cdot 2^k$ family ($n = 6, 12, 24, 48, 96$)
+    uniformly exceeds the proved $2/3$ dashed barrier ($f(6) = 185/216 \approx 0.8565$,
+    $f(12) = 1608/1728 \approx 0.9306$, $f(24) = 12858/13824 \approx 0.9301$,
+    $f(48) = 107138/110592 \approx 0.9688$).}
+  \label{fig:badlaver}
+\end{figure}
+\FloatBarrier
+
+% =============================================================================
+\section{Track 3: Quantum Yang--Baxter Equations, Skew Left Braces, and $Q_4$}
+\label{sec:track3}
+% =============================================================================
+
+Following Drinfeld~\cite{drinfeld1992}, a map $R : X \times X \to X \times X$ is a
+\emph{set-theoretic solution of the Quantum Yang--Baxter Equation} ($\QYBE$) if
+\[
+  (R \times \mathrm{id}_X) \circ (\mathrm{id}_X \times R) \circ (R \times \mathrm{id}_X)
+  =
+  (\mathrm{id}_X \times R) \circ (R \times \mathrm{id}_X) \circ (\mathrm{id}_X \times R)
+\]
+on $X^3$. For any magma $(M, \op)$, define the shelf-type braiding map
+$R_{\op}(x, y) := (x \op y, x)$. Recall that a \emph{rack} is a left-bijective shelf,
+a \emph{quandle} is an idempotent rack ($x \op x = x$), an \emph{involutory kei} is a
+quandle satisfying $x \op (x \op y) = y$, and a magma is \emph{medial} (entropic) if
+$(x \op y) \op (z \op w) = (x \op z) \op (y \op w)$~\cite{smith1992}.
+
+\begin{theorem}[Zero-Axiom Algebraic--$\QYBE$ Hierarchy --- \code{SelfDistributive.Core}]
+\label{thm:qybe}
+The following hold in pure intensional type theory with \textbf{zero axioms (\code{[]})}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $(M, \op)$ is a left shelf if and only if $R_{\op}$ satisfies $\QYBE$.
+  \item $(M, \op)$ is a rack if and only if $R_{\op}$ is a bijective $\QYBE$ solution.
+  \item $(M, \op)$ is a quandle if and only if $R_{\op}$ is a bijective $\QYBE$ solution
+    fixing the diagonal ($R_{\op}(x, x) = (x, x)$ for all $x \in M$).
+  \item \textup{(Guarnieri--Vendramin~\cite{guarnieri2017})} For every skew left brace
+    $(A, +, \circ)$ satisfying $a \circ (b + c) = (a \circ b) - a + (a \circ c)$, the map
+    $r(x, y) := (\lambda_x(y),\, \lambda_x(y)^{-1} \circ x \circ y)$, where
+    $\lambda_x(y) := -x + (x \circ y)$, satisfies $\QYBE$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Minimal Non-Medial Involutory Quandle]
+\label{prop:q4}
+The $4$-element magma $Q_4$ on $\Fin\,4$ (\code{nonMedialQ4_isQuandle_not_medial}) with Cayley rows
+\[
+  0 \op \cdot = (0, 1, 3, 2),\quad
+  1 \op \cdot = (0, 1, 2, 3),\quad
+  2 \op \cdot = (3, 1, 2, 0),\quad
+  3 \op \cdot = (2, 1, 0, 3)
+\]
+(obtained by adjoining an isolated fixed point $1$ to the dihedral kei $R_3$ on $\{0,2,3\}$)
+is an involutory quandle that fails mediality at $(0, 2, 1, 3)$:
+$(0 \op 2) \op (1 \op 3) = 3 \op 3 = 3 \neq 0 = 1 \op 0 = (0 \op 1) \op (2 \op 3)$.
+Proved with zero axioms (\code{[]}).
+\end{proposition}
+
+% =============================================================================
+\section{Track 4: Finite-versus-Infinite Equational Separation}
+\label{sec:track4}
+% =============================================================================
+
+A defining feature of left self-distributive algebra is that finite and unrestricted
+equational theories diverge already at order $3$. Our Lean formalization establishes
+three sharp finite-vs-infinite boundaries without \code{Classical.choice}.
+
+\subsection{Generalized Je\v{z}ek Collapse and the $104$-vs-$105$ Class Split}
+
+Je\v{z}ek~\cite{jezek1997} proved that every finite \emph{zeropotent} $\LD$-groupoid
+(satisfying $x \op x = 0$, $x \op 0 = 0$, $0 \op x = 0$, equivalently $E_{367} : x \op x = (y \op y) \op y$
+modulo $\LD$) is $3$-trivial: $a \op (b \op c) = 0$. We strengthen this result to the
+strictly weaker chiral law $E_{316} : x \op x = y \op (y \op z)$ using a self-contained
+constructive Pigeonhole proof (\code{FiniteZeropotent.jezek_finite_e316_implies_3trivial}).
+
+\begin{theorem}[Constructive Generalized Je\v{z}ek Collapse --- Zero \code{Classical.choice}]
+\label{thm:jezek}
+Every finite left shelf $(\Fin\,n, \op)$ satisfying $E_{316} : \forall x, y, z,\; x \op x = y \op (y \op z)$
+(and in particular every finite shelf satisfying $E_{367} : x \op x = (y \op y) \op y$) is
+$3$-trivial ($E_{320}$):
+\[
+  \forall x, a, b, c \in \Fin\,n,\qquad x \op x = a \op (b \op c).
+\]
+\end{theorem}
+\begin{proof}
+Under $E_{316}$, all squares equal a single constant $0 := x \op x$, and $u \op (u \op v) = 0$
+for all $u, v$. Fix $a, b, c \in \Fin\,n$ and define mutually recursive sequences:
+\[
+  a_0 := a, \quad a_1 := a \op b, \quad a_{k+2} := a_{k+1} \op a_k;
+  \qquad
+  b_0 := b \op c, \quad b_{k+1} := a_k \op c.
+\]
+\emph{Step 1 (Invariant):} Induction on $k$ using~\eqref{eq:ld} gives
+$a_k \op b_k = a \op (b \op c)$ for all $k \ge 0$, since
+$a_{k+2} \op b_{k+2} = (a_{k+1} \op a_k) \op (a_{k+1} \op c) = a_{k+1} \op (a_k \op c) = a_{k+1} \op b_{k+1}$.
+
+\emph{Step 2 (Forward annihilation of $a_k$):} Strong induction on $r \ge 1$ shows
+$a_{i+1} \op a_{i+1+r} = 0$ for all $i \ge 0$: for $r = 1$, $a_{i+1} \op (a_{i+1} \op a_i) = 0$
+by $E_{316}$; for $r = 2$, $a_{i+1} \op (a_{i+2} \op a_{i+1}) = (a_{i+1} \op a_{i+2}) \op (a_{i+1} \op a_{i+1}) = 0 \op 0 = 0$;
+for $r \ge 3$, distributing $a_{i+1}$ over $a_{i+r} \op a_{i+r-1}$ gives $0 \op 0 = 0$.
+
+\emph{Step 3 (Forward annihilation of $b_k$):} For all $i \ge 0$ and $r \ge 1$,
+$a_{i+1} \op b_{i+1+r} = a_{i+1} \op (a_{i+r} \op c) = 0$: for $r = 1$ directly by $E_{316}$;
+for $r = r' + 1 \ge 2$, distributing $a_{i+1}$ and applying Step~2 gives
+\[
+  0 \op (a_{i+1} \op c)
+  = (a_{i+1} \op a_{i+1}) \op (a_{i+1} \op c)
+  = a_{i+1} \op (a_{i+1} \op c) = 0.
+\]
+
+\emph{Step 4 (Constructive Pigeonhole):} The function $k \mapsto a_{k+1}$ maps $\Fin(n+1) \to \Fin\,n$,
+so constructive finite Pigeonhole (\code{fin_pigeonhole_lt}) produces $0 \le i < j \le n$
+with $a_{i+1} = a_{j+1}$. Setting $r := j - i \ge 1$ yields
+\[
+  a \op (b \op c) = a_{j+1} \op b_{j+1} = a_{i+1} \op b_{(i+1)+r} = 0 = x \op x.\qedhere
+\]
+\end{proof}
+
+Combining Theorem~\ref{thm:jezek} with our general KB/BFS/hand proofs yields the exact
+finite-versus-general structure of the $410 \times 410$ chiral order-$\le 3$ atlas:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item Exactly $69{,}053$ of the $69{,}069$ finite-true pairs hold in \emph{all}
+    shelves (generating $105$ general equivalence classes, splitting the single finite
+    class $C_{72} = \{E_{313}, E_{316}, E_{320}\}$ into $G_{72} = \{E_{313}, E_{320}\}$
+    and $G_{74} = \{E_{316}\}$).
+  \item Exactly $16$ equation pairs out of $168{,}100$ form the Cartesian block
+    $\{E_{316}, E_{367}, E_{368}, E_{371}\} \times \{E_{310}, E_{313}, E_{317}, E_{320}\}$
+    of finite-true implications not provable in general shelves.
+  \item By Dehornoy~\cite{dehornoy1998}, free infinite zeropotent $\LD$-groupoids are
+    not $3$-trivial, which refutes the $12$ pairs originating from $\{E_{316}, E_{367}, E_{368}\}$
+    (honestly marked \code{LITERATURE_CITED} in Table~\ref{tab:boundaries}).
+  \item The remaining $4$ pairs originating from $E_{371} : x \op x = (y \op z) \op z$
+    constitute the \textbf{sole remaining open infinite-shelf implication question} across
+    all $168{,}100$ chiral order-$\le 3$ pairs (\code{OPEN_INFINITE}).
+\end{itemize}
+
+\subsection{Explicit Kernel-Checked Infinite Separations}
+
+In \code{SelfDistributive.Core}, we also formalize two complete finite-vs-infinite
+separations where \emph{both} directions (finite proof and infinite countermodel) are
+verified inside Lean~4 without \code{Classical.choice}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Left-retraction shelves vs.\ racks:} Every finite left-retraction shelf
+    $(S, \op, \rop)$ satisfying $x \rop (x \op y) = y$ satisfies $x \op (x \rop y) = y$
+    (\code{finite_left_retraction_is_rack}), whereas $(\mathbb{N}, y+1, y-1)$ satisfies
+    $\LD$ and $x \rop (x \op y) = y$ while failing $x \op (x \rop y) = y$ at $(0, 0)$.
+  \item \emph{Left-cancellative spindles vs.\ quandles:} Every finite left-cancellative
+    idempotent shelf is a quandle (\code{finite_cancellative_spindle_is_quandle}),
+    whereas the dyadic Alexander spindle $(\mathbb{Z}, 2y - x)$ is left-cancellative yet
+    fails left-surjectivity onto odd integers.
+\end{enumerate}
+
+% =============================================================================
+\section{Track 5: Sovereign Bridge to Open Finite $E_{677} \impfin E_{255}$}
+\label{sec:track5}
+% =============================================================================
+
+In the Equational Theories Project~\cite{etp2025} and Google DeepMind's
+\code{FormalConjectures}, one prominent open finite-magma problem asks whether
+\[
+  E_{677} : x = y \op \bigl(x \op ((y \op x) \op y)\bigr)
+  \quad\impfin^?\quad
+  E_{255} : x = ((x \op x) \op x) \op x.
+\]
+We do \emph{not} claim to solve the unrestricted finite conjecture (which remains open,
+with our CaDiCaL SAT checks confirming no countermodel of order $n \le 6$). Instead,
+\code{SelfDistributive.Equation677} proves two sharp, completely formal bridges:
+
+\begin{theorem}[Complete $\LD$ Specialization of $E_{677} \Rightarrow E_{255}$ --- Zero Axioms \code{[]}]
+\label{thm:e677}
+Let $(M, \op)$ be \emph{any} (finite or infinite) left shelf satisfying $E_{677}$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Every left translation $L_y(z) := y \op z$ is surjective, and
+    $(x \op x) \op z = x \op z$ for all $x, z \in M$.
+  \item $(M, \op)$ is idempotent ($x \op x = x$) and satisfies $E_{255}$
+    (\code{ld_e677_implies_idempotent}, \code{ld_e677_implies_e255}).
+  \item If $M = \Fin\,n$ is finite, then $(M, \op)$ is a quandle
+    (\code{finite_ld_e677_is_quandle}).
+  \item The theory $\LD + E_{677}$ is non-vacuous and strictly broader than involutory
+    keis, witnessed in Lean by the medial dihedral quandle $R_5$
+    ($x \op y = (2x + 4y) \bmod 5$) and the \emph{non-involutory} affine Alexander quandle
+    $F_{11}$ ($x \op y = (10x + 2y) \bmod 11$, where $0 \op (0 \op 1) = 4 \neq 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unrestricted Finite $E_{677}$ Structural Reduction --- \code{reduction_finite_e677_to_e255}]
+\label{thm:e677-red}
+For every finite magma $(\Fin\,n, \op)$ satisfying $E_{677}$ (without assuming $\LD$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Every left translation $L_y$ is bijective (\code{finite_e677_left_bijective}).
+  \item For each $x \in \Fin\,n$, there is at most one $y$ with $y \op x = x$
+    (\code{e677_right_fixed_unique}).
+  \item $E_{255}$ holds on $(\Fin\,n, \op)$ if and only if every element admits a
+    right-fixed partner: $\forall x,\; \exists y,\; y \op x = x$.
+\end{enumerate}
+\end{theorem}
+
+% =============================================================================
+\section{Classical Quantum-Information Yang--Baxter Demonstration}
+\label{sec:quantum}
+% =============================================================================
+
+\begin{remark}[Strict Honest-Labelling Boundary]
+Every computation in this section runs on a \emph{classical CPU} using unmodified
+MIT-licensed libraries vendored in \code{third_party/} (Moonlab WASM v1.2.1, QGTL
+\code{differential_geometry.c}, and \code{quantum_rng} deterministic $64$-bit mixers).
+No quantum hardware is involved, no cryptographic randomness is claimed, and \emph{no
+Lean~4 theorem in Sections~\ref{sec:track1}--\ref{sec:track5} depends on this section}.
+\end{remark}
+
+By Theorem~\ref{thm:qybe}(3), the order-$4$ non-medial quandle $Q_4$ of
+Proposition~\ref{prop:q4} induces a bijective set-theoretic $\QYBE$ solution
+$R_{Q_4} : \Fin\,4 \times \Fin\,4 \to \Fin\,4 \times \Fin\,4$, hence a unitary
+$16 \times 16$ permutation operator on $\mathbb{C}^4 \otimes \mathbb{C}^4 \cong (\mathbb{C}^2)^{\otimes 4}$
+and $6$-qubit braid operators $R_{12} = R_{Q_4} \otimes I_4$, $R_{23} = I_4 \otimes R_{Q_4}$
+acting on $(\mathbb{C}^2)^{\otimes 6} \cong \mathbb{C}^{64}$.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Moonlab WASM $6$-Qubit Braiding (\code{stack/sd_moonlab.cjs}):} Across
+    $500$ deterministic pseudo-random $6$-qubit states, Moonlab verifies
+    $\|R_{12}R_{23}R_{12}|\psi\rangle - R_{23}R_{12}R_{23}|\psi\rangle\|_2 = 0.00 \times 10^0$
+    and unitarity error $4.44 \times 10^{-16}$, whereas flipping a single Cayley entry
+    ($(0,2): 3 \mapsto 2$, breaking $\LD$) yields $\QYBE$ violation $0.6554$. Acting on the
+    separable state $\tfrac{1}{2}(|0\rangle + |1\rangle) \otimes (|0\rangle + |2\rangle) \otimes |0\rangle$,
+    $R_{12}$ generates genuine bipartite entanglement with reduced-state purity
+    $\mathrm{Tr}(\rho_A^2) = 5/8 = 0.625 < 1$.
+  \item \textbf{QGTL Fubini--Study Geometry (\code{stack/sd_qgtl.c}):} Linked against the
+    vendored C source \code{differential_geometry.c}, QGTL confirms all $\binom{16}{2} = 120$ braided basis
+    rays $R_{Q_4}|x,y\rangle \in \mathbb{CP}^{15}$ lie at exact Fubini--Study distance
+    $\pi/2$ (max deviation $0.000 \times 10^0$). Along the unit-norm geodesic
+    $|\psi(\theta)\rangle = \cos(\theta/2)|\phi_0\rangle + i \sin(\theta/2) R_{Q_4}|\phi_0\rangle$
+    with $|\phi_0\rangle = (|0,2\rangle + |1,3\rangle)/\sqrt{2}$, the QGTL finite-difference
+    metric matches the analytic constant $g_{\theta\theta}(\theta) = 1/4$ to max error
+    $6.862 \times 10^{-9}$ across $21$ grid points in $[0, \pi]$ (Figure~\ref{fig:qgtl}).
+  \item \textbf{QRNG Mixer Bit-Exact Twin (\code{stack/sd_qrng.c}):} Passes all four
+    upstream KATs, executes $100{,}000$ randomized shelf checks on $M_{48,9}$, and matches
+    Moonlab's first five $64$-bit words bit-for-bit
+    by \code{e25aada802f76bc6}, \code{7af75fe4343cbf15}, \code{fb2a7ef1f5b290b2},
+    \code{15f2b4968ccc6e80}, and \code{cf757c5761648a52}.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.90\textwidth,
+      height=4.7cm,
+      xmin=-0.05, xmax=3.20,
+      ymin=0, ymax=9.5,
+      xlabel={Braid Geodesic Parameter $\theta \in [0, \pi]$ (Classical QGTL Simulation; Outside Lean Trust Base)},
+      ylabel={$|g_{\theta\theta}^{\mathrm{QGTL}} - 1/4|$ ($\times 10^{-9}$)},
+      xtick={0,0.785398,1.570796,2.356194,3.141593},
+      xticklabels={$0$,$\pi/4$,$\pi/2$,$3\pi/4$,$\pi$},
+      grid=both,
+      grid style={oigrid},
+      tick label style={font=\footnotesize},
+      label style={font=\footnotesize}
+    ]
+      \addplot[thick,color=oiblue,mark=*,mark size=2.1pt,mark options={fill=oivermilion,draw=oidark}]
+        table[x=theta,y=err_e9] {data/qgtl_geodesic.dat};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Classical QGTL Fubini--Study metric error $|g_{\theta\theta}^{\mathrm{QGTL}}(\theta) - 1/4|$
+    along the unitary $Q_4$ Yang--Baxter braid geodesic ($\max = 6.862 \times 10^{-9}$).}
+  \label{fig:qgtl}
+\end{figure}
+\FloatBarrier
+
+% =============================================================================
+\section{Multi-Kernel Lean 4.35.0 and Polyglot Verification Architecture}
+\label{sec:verification}
+% =============================================================================
+
+Every formal module in \code{lean/} uses Lean~4.35.0 with \code{autoImplicit = false},
+\code{relaxedAutoImplicit = false}, zero Mathlib dependency, Palomar \code{module} headers,
+and file sizes bounded strictly below $5{,}500$ lines (well under the $10{,}000$-line Palomar
+cap). To avoid quadratic unary \code{Nat.succ} elaboration blowup on $410$-way and $104$-way
+dispatchers, \code{Equations}, \code{ClassEquiv}, \code{Dispatch0..7}, and
+\code{CompleteAtlas} use balanced $O(\log N)$ binary decision trees of depth $7$--$9$.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    scale=0.90,transform shape,
+    node distance=0.45cm and 0.50cm,
+    box/.style={rectangle,rounded corners=3pt,draw=#1,thick,fill=white,
+      align=left,font=\scriptsize,inner sep=4.5pt,minimum width=4.0cm},
+    ext/.style={rectangle,rounded corners=3pt,draw=#1,thick,fill=white,
+      align=left,font=\scriptsize,inner sep=4.5pt,minimum width=3.6cm}
+  ]
+    % Formal Lean Trust Base
+    \node[box=oiblue] (t1) {\textbf{Track 1:} $410{\times}410$ Finite Atlas\\$104$ cls, $36$ shelves, $M_{48,9}$ ($0$ \code{CC})};
+    \node[box=oiblue,below=of t1] (t2) {\textbf{Track 2:} Bad Laver $S_n$\\Odd $\neg\LD$, $2$-adic $f \ge 2/m$};
+    \node[box=oigreen,below=of t2] (t3) {\textbf{Track 3:} $\QYBE$ \& Braces\\Exact iff, $Q_4$ (\textbf{$0$ axioms \code{[]}})};
+    \node[box=oiblue,right=of t1] (t4) {\textbf{Track 4:} Finite vs.\ Infinite\\Je\v{z}ek $E_{316}{\impfin}E_{320}$ ($0$ \code{CC})};
+    \node[box=oipurple,below=of t4] (t5) {\textbf{Track 5:} $E_{677} \to E_{255}$\\$\LD{+}E_{677}$ (\code{[]}); fin reduction};
+    \node[box=oidark,below=of t5] (pal) {\textbf{PalomarSolution \& Audit}\\$12{,}733$ thms, live tamper gate};
+
+    \begin{scope}[on background layer]
+      \node[rectangle,rounded corners=4pt,draw=oiblue,very thick,fill=oisky!10,
+        fit=(t1)(t2)(t3)(t4)(t5)(pal),inner sep=9pt,label={[font=\scriptsize\bfseries,text=oiblue]above:Lean 4.35.0 Formal Trust Base (6/6 Independent Kernels; 73,259 Decls)}] (leanbox) {};
+    \end{scope}
+
+    % External Auxiliary Column
+    \node[ext=oiorange,right=1.0cm of t4] (poly) {\textbf{Polyglot Native Verifiers}\\Rust, Zig, C11, C++20, x86-64 ASM};
+    \node[ext=oivermilion,below=of poly] (ml) {\textbf{Moonlab / QGTL / QRNG}\\Classical CPU $\QYBE$ \& metric};
+    \node[ext=oidark,below=of ml] (open) {\textbf{Explicit Open Boundaries}\\Unrestricted fin $E_{677}{\to}E_{255}$;\\Infinite $\LD{+}E_{371}{\to}E_{313}$};
+
+    \begin{scope}[on background layer]
+      \node[rectangle,rounded corners=4pt,draw=oivermilion,very thick,dashed,fill=oiorange!8,
+        fit=(poly)(ml)(open),inner sep=9pt,label={[font=\scriptsize\bfseries,text=oivermilion]above:Outside Lean Trust Base}] (extbox) {};
+    \end{scope}
+
+    \draw[-{Latex[length=2mm]},oiblue,thick] (t1) -- (t4);
+    \draw[-{Latex[length=2mm]},oiblue,thick] (t3) -- (pal);
+    \draw[-{Latex[length=2mm]},oipurple,thick] (t5) -- (pal);
+    \draw[-{Latex[length=2mm]},oiorange,dashed,thick] (leanbox.east) -- (extbox.west);
+  \end{tikzpicture}
+  \caption{Five-track Lean~4.35.0 formal architecture and explicit dashed trust boundary
+    separating kernel-checked mathematics from classical differential verifiers and open frontiers.}
+  \label{fig:arch}
+\end{figure}
+\FloatBarrier
+
+Table~\ref{tab:kernels} summarizes all six independent Lean~4.35.0 kernel verifiers and
+all independent polyglot and mutation-testing engines executed directly against the final
+codebase.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Verified execution matrix: six independent Lean~4.35.0 kernels, live negative
+    tamper gate, polyglot differential verifiers, and mutation-testing kill rates.}
+  \label{tab:kernels}
+  \footnotesize
+  \begin{tabular}{@{}%
+    >{\raggedright\arraybackslash}p{4.3cm}%
+    >{\raggedright\arraybackslash}p{2.3cm}%
+    >{\raggedright\arraybackslash}p{1.1cm}%
+    >{\raggedright\arraybackslash}p{7.1cm}@{}}
+    \toprule
+    \textbf{Engine / Verifier} & \textbf{Category} & \textbf{Result} & \textbf{Measured Execution Evidence} \\
+    \midrule
+    \code{lean} (\code{lake build --wfail}) & Lean Kernel 1 & \textsc{pass} & $48$ jobs, $12{,}733$ named theorems, $0$ warnings. \\
+    \code{leanchecker --fresh} & Lean Kernel 2 & \textsc{pass} & Fresh environment check ($75.4\,\mathrm{s}$). \\
+    \code{leanchecker-paranoid --fresh} & Lean Kernel 3 & \textsc{pass} & Paranoid fresh-env check ($94.1\,\mathrm{s}$). \\
+    \code{con-leche --verified} & Lean Kernel 4 & \textsc{pass} & Rust kernel on \code{leanexport}: $71{,}822$ decls ($20.2\,\mathrm{s}$). \\
+    \code{con-ron --verified} & Lean Kernel 5 & \textsc{pass} & Rust kernel on \code{leanexport}: $71{,}822$ decls ($13.9\,\mathrm{s}$). \\
+    \code{nanoda_bin} & Lean Kernel 6 & \textsc{pass} & Rust kernel: $73{,}259$ decls, $0$ errors ($79.2\,\mathrm{s}$). \\
+    Live Negative Tamper Gate & Soundness Gate & \textsc{pass} & Kernel rejected false $E_{48} \impfin E_{374}$ (\code{rc=1}, $0.85\,\mathrm{s}$). \\
+    Rust \code{verify_atlas} & Polyglot (0 dep) & \textsc{pass} & \texttt{\#![forbid(unsafe\_code)]}, \code{clippy -D warnings}, $168{,}100$ pairs, $S_{1..96}$. \\
+    Zig 0.17.1 (\code{verify_sd.zig}) & Polyglot (0 dep) & \textsc{pass} & $4/4$ unit tests + \code{ReleaseFast} pass. \\
+    ISO C11 (\code{-Werror -Wshadow}) & Polyglot + Fuzz & \textsc{pass} & Exact verifier + $100{,}000$ fuzz iters + $6/6$ mutants killed. \\
+    ISO C++20 (\code{constexpr}) & Compile-time & \textsc{pass} & \code{static_assert} verification of $M_{48,9}, Q_4, A_{1..4}, S_6, S_{12}$. \\
+    x86-64 ASM (\code{sd_kernel.S}) & Native Dual-ABI & \textsc{pass} & Win64/SysV kernel exact match on orders $3,4,6,8,9,12,16,24$. \\
+    Python Oracle + AST Mutate & Reference & \textsc{pass} & Zero-dep oracle ($-W$ error) + $6/6$ AST mutants killed ($100\%$). \\
+    Moonlab / QGTL / QRNG & Classical Aux & \textsc{pass} & $500$ $6$-qubit $\QYBE$ err $0.00$; QGTL err $6.86 \times 10^{-9}$; KATs pass. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+% =============================================================================
+\section{CRediT Authorship, AI-Assistance Disclosure, and Reproducibility}
+\label{sec:ethics}
+% =============================================================================
+
+\textbf{Author and Peer-Review Status.}
+This work is an independent research preprint by Alexander Stephen Donahue
+(ORCID~\href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Spokane, WA, USA).
+It has \textbf{not} undergone formal journal peer review.
+
+\textbf{CRediT and Transparent AI-Assistance Disclosure.}
+Alexander Stephen Donahue conceived the project scope, integrity standards, verification
+requirements, and final release approval (Conceptualization, Supervision, Project
+Administration). Autonomous AI coding and reasoning assistants (Google Antigravity /
+Gemini) assisted with solver implementation, Lean~4 formalization, polyglot verifier
+engineering, automated hardening audits, and manuscript drafting under deterministic
+machine-checked verification. Every mathematical theorem claimed as verified is
+independently type-checked from first principles by all six Lean~4.35.0 kernels listed in
+Table~\ref{tab:kernels}.
+
+\textbf{Reproducibility and Cryptographic Provenance.}
+All source code, complete atlas data (\code{ld_atlas_complete.json}), verbatim axiom
+audit logs (\code{lean_axioms.txt}), SHA-256 checksum manifests (\code{MANIFEST.sha256}),
+RFC~3161 and OpenTimestamps provenance proofs, and the interactive WCAG~2.2~AA Lean
+Blueprint explorer (\code{docs/site/}) are released under Apache-2.0 (code) and CC-BY-4.0
+(documentation and manuscript) at
+\href{https://github.com/0thernes/self-distributive-equational-frontier}{\code{github.com/0thernes/self-distributive-equational-frontier}}.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

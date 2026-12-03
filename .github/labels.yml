@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Build Standard v1.2.0 R7 10-Class Finding Taxonomy Labels
+- name: bug
+  color: "d73a4a"
+  description: "Broken code or wrong runtime behavior"
+- name: error
+  color: "b60205"
+  description: "Syntax, type, build, or proof-checking error"
+- name: issue
+  color: "fbca04"
+  description: "Operational or workflow defect"
+- name: problem
+  color: "e99695"
+  description: "Structural mathematical or design obstacle"
+- name: concern
+  color: "fef2c0"
+  description: "Maintainability, clarity, or risk observation"
+- name: dilemma
+  color: "c5def5"
+  description: "Explicit trade-off requiring documented ADR choice"
+- name: conflict
+  color: "5319e7"
+  description: "Contradiction across files, numbers, or claims"
+- name: gap
+  color: "0075ca"
+  description: "Missing test, check, artifact, or documentation"
+- name: hole
+  color: "d93f0b"
+  description: "Security, soundness, or trust-boundary weakness"
+- name: blindspot
+  color: "7057ff"
+  description: "Unexamined assumption, edge case, or hidden limitation"

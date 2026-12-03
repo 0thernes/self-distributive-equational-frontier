@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+cff-version: 1.2.0
+title: "The Chiral Self-Distributive Equational Universe: Exhaustive 410x410 Finite-Shelf Atlas, 2-Adic Bad Laver Bounds, Yang-Baxter Bridges, and Finite-versus-Infinite Separation"
+message: "If you use this formalization, equational atlas, or manuscript, please cite it using these metadata."
+type: software
+version: "1.0.0"
+date-released: "2026-12-03"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/self-distributive-equational-frontier"
+url: "https://github.com/0thernes/self-distributive-equational-frontier"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+keywords:
+  - left self-distributivity
+  - shelves
+  - racks
+  - quandles
+  - Laver tables
+  - Bad Laver tables
+  - Quantum Yang-Baxter equation
+  - skew left braces
+  - zeropotent groupoids
+  - Lean 4
+  - formal verification

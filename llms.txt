@@ -1,0 +1,14 @@
+# The Chiral Self-Distributive Equational Universe
+
+> Independent Research Preprint (Not Peer Reviewed) by Alexander Stephen Donahue (ORCID 0009-0006-8168-9648).
+> Zero-Mathlib Lean 4.35.0 formalization (12,733 individually named theorems, 6/6 independent kernels verified) across five interlocked left self-distributive tracks.
+
+## Primary Artifacts
+- [README.md](README.md): Overview, Quickstart, verbatim Lean axiom audit, and verification matrix.
+- [CLAIMS.md](CLAIMS.md): Complete claims ledger with falsification conditions.
+- [LIMITATIONS.md](LIMITATIONS.md): Honest verification boundaries and open frontiers.
+- [formalization.yaml](formalization.yaml): Machine-readable Lean 4.35.0 formalization manifest.
+- [paper/main.tex](paper/main.tex): Publication-grade AMS-LaTeX white paper source (`dist/Donahue_2026_Self_Distributive_Equational_Frontier.pdf`).
+- [docs/site/index.html](docs/site/index.html): Interactive WCAG 2.2 AA Lean Blueprint and 410x410 Atlas Explorer.
+- [lean/PalomarSolution.lean](lean/PalomarSolution.lean): Verified Palomar solution surface for all 6 headline tracks.
+- [data/ld_atlas_complete.json](data/ld_atlas_complete.json): Complete 410-equation, 104-class, 36-model, 855-proof chiral LD atlas.

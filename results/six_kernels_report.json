@@ -1,0 +1,97 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean_reference_wfail": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 13.0,
+      "jobs": 48
+    },
+    "leanchecker_fresh": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 75.419,
+      "stderr": ""
+    },
+    "leanchecker_paranoid_fresh": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 94.136,
+      "stderr": ""
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 20.23,
+      "stdout": "con-leche: accepted 71822 declarations (--verified)",
+      "stderr": ""
+    },
+    "con_ron_verified": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 13.912,
+      "stdout": "con-ron: accepted 71822 declarations (--verified)",
+      "stderr": ""
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 79.21,
+      "stdout": "Checked 73259 declarations with no typechecker errors",
+      "stderr": ""
+    }
+  },
+  "gates": {
+    "verify_axioms": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.802,
+      "audited_theorems": 30,
+      "banned_hits": []
+    },
+    "palomar_signature_match": {
+      "pass": true,
+      "count": 6,
+      "theorems": [
+        "track1_complete_finite_atlas",
+        "track1_e48_not_implies_e374",
+        "track2_bad_laver_frontier",
+        "track3_yang_baxter_and_minimal_non_medial",
+        "track4_finite_infinite_separation",
+        "track5_equation677_bridge"
+      ]
+    },
+    "leanexport": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 14.881,
+      "bytes": 389943318,
+      "stderr": "",
+      "sha256": "46958b4ccf3dadd8fa49a7924258c8ba49728d49d10d65f7ebd80c2c3bba253a",
+      "cleaned_large_export": true
+    },
+    "live_negative_tamper": {
+      "pass": true,
+      "rejected_rc": 1,
+      "elapsed_s": 0.847,
+      "diagnostic": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\self-distributive-equational-frontier\\lean\\tmpflub5yxf.lean:3:60: error: failed to synthesize\n  Decidable (FinImplies Eq48 Eq374)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+    }
+  },
+  "stats": {
+    "total_lean_theorems": 12733,
+    "lean_files_counted": 43,
+    "max_lines_per_file": 5467
+  },
+  "all_passed": true,
+  "notes": {
+    "six_kernels_verified": [
+      "lean (lake build --wfail)",
+      "leanchecker --fresh",
+      "leanchecker-paranoid --fresh",
+      "con-leche --verified (71,822 declarations)",
+      "con-ron --verified (71,822 declarations)",
+      "nanoda_bin (73,259 declarations, 0 typechecker errors)"
+    ],
+    "lean4lean_windows_note": "Local Windows v4.35.0 bundle lean4lean.exe reports 'incompatible header' even on Lean's own Std.olean; therefore the six verified kernels are lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, and nanoda_bin."
+  }
+}

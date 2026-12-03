@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: Bug or Verification Failure
+description: Report a build failure, verifier discrepancy, or tooling bug.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: taxonomy
+    attributes:
+      label: R7 Finding Class
+      options:
+        - bug
+        - error
+        - issue
+        - conflict
+        - gap
+        - hole
+        - blindspot
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps & Environment
+      placeholder: OS, toolchain versions, exact command, and verbatim output.
+    validations:
+      required: true

@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+# Informational CI workflow (strictly non-gating per Build Standard R1-R3).
+name: Informational Verification CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  attestations: write
+
+jobs:
+  verify-polyglot:
+    name: Polyglot & Python Verification (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Python oracle, unit tests, and AST mutation gate
+        run: |
+          python reference/oracle.py
+          python tests/test_all.py
+          python scripts/mutation_check.py
+          python scripts/check_readme_axioms.py
+      - name: Rust zero-dep clippy, tests, and 168,100-pair verifier
+        working-directory: rust
+        run: |
+          cargo clippy --all-targets -- -D warnings
+          cargo test --release
+          cargo run --release --bin verify_atlas
+      - name: Classical Moonlab WASM 6-qubit QYBE check
+        run: node stack/sd_moonlab.cjs
+
+  verify-c-cpp-asm-sanitizers:
+    name: C11, C++20, x86-64 ASM, ASan/UBSan & Security Scan
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: C11 strict verifier, 100k fuzz, ASan/UBSan, C++20 constexpr, x86-64 ASM, QGTL, QRNG
+        run: |
+          mkdir -p results/bin
+          cc -std=c11 -O2 -Wall -Wextra -Werror -Wconversion -Wshadow c/verify_sd.c -o results/bin/verify_sd_c11
+          ./results/bin/verify_sd_c11
+          cc -std=c11 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror c/verify_sd.c -o results/bin/verify_sd_asan
+          ./results/bin/verify_sd_asan
+          cc -std=c11 -O2 -Wall -Wextra -Werror -Wconversion -Wshadow c/fuzz_sd.c -o results/bin/fuzz_sd_c11
+          ./results/bin/fuzz_sd_c11
+          c++ -std=c++20 -O2 -Wall -Wextra -Werror cpp/verify_sd.cpp -o results/bin/verify_sd_cpp20
+          ./results/bin/verify_sd_cpp20
+          cc -O2 -Wall -Wextra -Werror asm/sd_kernel.S asm/test_asm.c -o results/bin/test_asm
+          ./results/bin/test_asm
+          cc -std=c11 -O2 -Ithird_party/qgtl/include -Ithird_party/qgtl/stub stack/sd_qgtl.c third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c -lm -o results/bin/sd_qgtl
+          ./results/bin/sd_qgtl
+          cc -std=c11 -O2 -Wall -Wextra -Werror stack/sd_qrng.c -o results/bin/sd_qrng
+          ./results/bin/sd_qrng
+      - name: Report-only gitleaks secret scan
+        run: |
+          if command -v gitleaks >/dev/null 2>&1; then gitleaks detect --no-git --exit-code 0; else echo "gitleaks not preinstalled (report-only)"; fi
+
+  verify-lean:
+    name: Lean 4.35.0 Build & Axiom Audit
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.35.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build default targets (--wfail) & check axioms
+        working-directory: lean
+        run: |
+          lake build --wfail
+          lake env lean VerifyAxioms.lean
+
+  release-checksums:
+    name: Release SHA256SUMS & Build Provenance Attestation
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate SHA256SUMS for dist artifacts
+        run: sha256sum dist/Donahue_2026_Self_Distributive_Equational_Frontier.pdf dist/arxiv_submission.tar.gz > SHA256SUMS
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: "dist/*"
+
+  deploy-blueprint-pages:
+    name: Deploy Interactive Blueprint Site (GitHub Pages)
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/site
+      - id: deployment
+        uses: actions/deploy-pages@v4

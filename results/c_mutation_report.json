@@ -1,0 +1,40 @@
+{
+  "engine": "c11-mutation-test",
+  "total_mutants": 6,
+  "killed": 6,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "details": [
+    {
+      "mutant": "flip_m48_entry",
+      "status": "KILLED_RUNTIME",
+      "rc": 1
+    },
+    {
+      "mutant": "flip_q4_entry",
+      "status": "KILLED_RUNTIME",
+      "rc": 1
+    },
+    {
+      "mutant": "corrupt_ld_check",
+      "status": "KILLED_RUNTIME",
+      "rc": 1
+    },
+    {
+      "mutant": "corrupt_r5_formula",
+      "status": "KILLED_RUNTIME",
+      "rc": 1
+    },
+    {
+      "mutant": "corrupt_f11_formula",
+      "status": "KILLED_RUNTIME",
+      "rc": 1
+    },
+    {
+      "mutant": "corrupt_bad_laver_init",
+      "status": "KILLED_RUNTIME",
+      "rc": 1
+    }
+  ],
+  "all_killed": true
+}

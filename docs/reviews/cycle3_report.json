@@ -1,0 +1,95 @@
+{
+  "cycle": 3,
+  "timestamp_utc": "2026-12-03T10:05:39.018929+00:00",
+  "total_checks": 1000,
+  "unique_ids": 1000,
+  "unique_titles": 1000,
+  "passed": 1000,
+  "failed": 0,
+  "pass_rate_percent": 100.0,
+  "by_domain": {
+    "D01: Lean 4.35.0 Formalization & Palomar Integrity": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D02: Chiral 410x410 LD Atlas & Irreducible Shelf Basis": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D03: Bad Laver Exact-LD Spectrum (n=1..96) & 2-Adic Bands": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D04: QYBE, Skew Left Braces, nonMedialQ4, Jezek-Dehornoy & E677": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D05: Six-Kernel Verification, Axiom Discipline & Tamper Gate": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D06: Polyglot Native & Reference Differential Verification": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D07: Classical Quantum-Information Stack (Moonlab, QGTL, QRNG)": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D08: AMS-LaTeX Manuscript, Verified Citations & Frozen Dist": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D09: Interactive WCAG 2.2 AA Site, SVGs & Link Integrity": {
+      "pass": 100,
+      "fail": 0
+    },
+    "D10: Build Standard v1.2.0, Legal Hygiene & Cryptographic Integrity": {
+      "pass": 100,
+      "fail": 0
+    }
+  },
+  "by_r7_class": {
+    "bug": {
+      "pass": 120,
+      "fail": 0
+    },
+    "error": {
+      "pass": 127,
+      "fail": 0
+    },
+    "issue": {
+      "pass": 142,
+      "fail": 0
+    },
+    "problem": {
+      "pass": 108,
+      "fail": 0
+    },
+    "concern": {
+      "pass": 78,
+      "fail": 0
+    },
+    "dilemma": {
+      "pass": 37,
+      "fail": 0
+    },
+    "conflict": {
+      "pass": 189,
+      "fail": 0
+    },
+    "gap": {
+      "pass": 148,
+      "fail": 0
+    },
+    "hole": {
+      "pass": 31,
+      "fail": 0
+    },
+    "blindspot": {
+      "pass": 20,
+      "fail": 0
+    }
+  },
+  "findings": []
+}

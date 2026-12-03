@@ -1,0 +1,30 @@
+'Palomar.track1_complete_finite_atlas' depends on axioms: [propext, Quot.sound]
+'Palomar.track1_e48_not_implies_e374' depends on axioms: [propext, Quot.sound]
+'Palomar.track2_bad_laver_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.track3_yang_baxter_and_minimal_non_medial' does not depend on any axioms
+'Palomar.track4_finite_infinite_separation' depends on axioms: [propext, Quot.sound]
+'Palomar.track5_equation677_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfDistributive.CompleteAtlas.master_410x410_finite_complete' depends on axioms: [propext, Quot.sound]
+'SelfDistributive.CompleteAtlas.atlas_exact_pair_counts' does not depend on any axioms
+'SelfDistributive.HardEdges.e233_implies_e4' does not depend on any axioms
+'SelfDistributive.HardEdges.e223_implies_e311' does not depend on any axioms
+'SelfDistributive.HardEdges.e204_implies_e22' does not depend on any axioms
+'SelfDistributive.HardEdges.e370_implies_3trivial' does not depend on any axioms
+'SelfDistributive.FiniteZeropotent.jezek_finite_e316_implies_3trivial' depends on axioms: [propext, Quot.sound]
+'SelfDistributive.FiniteZeropotent.jezek_finite_e367_implies_e313' depends on axioms: [propext, Quot.sound]
+'SelfDistributive.FiniteZeropotent.nonMedialQ4_isQuandle_not_medial' does not depend on any axioms
+'SelfDistributive.BadLaver.badLaver_odd_not_ld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfDistributive.BadLaver.badLaver_mod_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfDistributive.BadLaver.badLaver_2adic_tail_exact_ld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfDistributive.BadLaver.laverA4_isShelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfDistributive.isShelf_iff_yangBaxter' does not depend on any axioms
+'SelfDistributive.isQuandle_iff_diagonal_bijective_yangBaxter' does not depend on any axioms
+'SelfDistributive.SkewLeftBrace.ybMap_isYangBaxter' does not depend on any axioms
+'SelfDistributive.Equation677.ld_e677_implies_idempotent' does not depend on any axioms
+'SelfDistributive.Equation677.ld_e677_implies_e255' does not depend on any axioms
+'SelfDistributive.Equation677.reduction_finite_e677_to_e255' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfDistributive.NonVacuity.nonvacuity_track1_m_e48_n9' depends on axioms: [propext, Quot.sound]
+'SelfDistributive.NonVacuity.nonvacuity_track5_e677' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfDistributive.AdversarialTests.refute_e48_implies_e374' depends on axioms: [propext, Quot.sound]
+'SelfDistributive.AdversarialTests.refute_ld_implies_rd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfDistributive.AdversarialTests.refute_e367_implies_e40' depends on axioms: [propext, Quot.sound]

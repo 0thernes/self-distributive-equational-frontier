@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# Build caches & local binaries
+lean/.lake/
+rust/target/
+paper/build/
+results/bin/
+results/palomar_solution.export
+results/nanoda_config.json
+data/atomic_missing_tasks.tsv
+data/atomic_missing_proofs.jsonl
+data/gen_49_tasks.tsv
+data/gen_49_proofs.jsonl
+data/open_83_tasks.tsv
+data/open_11_tasks.tsv
+data/atlas_probe_checkpoint.json
+data/z3_proof_*.smt2
+__pycache__/
+*.pyc
+.pytest_cache/
+.zig-cache/
+zig-out/
+*.exe
+*.o
+*.obj
+*.pdb
+.env
+.DS_Store
+Thumbs.db

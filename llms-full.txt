@@ -1,0 +1,18 @@
+# The Chiral Self-Distributive Equational Universe — Full LLM Context (`llms-full.txt`)
+
+- **Author:** Alexander Stephen Donahue (`0009-0006-8168-9648`), Independent Researcher, Spokane, WA, USA (`0_0@0thernes.art`)
+- **Status:** Independent Research Preprint — Not Peer Reviewed (`v1.0.0`, 2026-12-03)
+- **Repository:** https://github.com/0thernes/self-distributive-equational-frontier
+- **Licenses:** Apache-2.0 (code), CC-BY-4.0 (docs/paper/data), MIT (vendored `third_party/` Moonlab/QGTL/QRNG)
+
+## Five Verified Tracks (Lean 4.35.0, Zero Mathlib, 12,733 Named Theorems, 6/6 Kernels)
+1. **Track 1 (`Palomar.track1_complete_finite_atlas`, `[propext, Quot.sound]`):** Exhaustive 410x410 = 168,100 chiral order-<=3 finite-shelf implication atlas: 69,069 TRUE, 99,031 FALSE, 0 OPEN; 104 finite classes, 243 Hasse covers, 855 atomic proofs, 10,816 named quotient theorems, 36 irreducible finite shelves peaking at CaDiCaL exact order-9 `M_{48,9}` (`E48 -/-> E374`).
+2. **Track 2 (`Palomar.track2_bad_laver_frontier`, standard core):** Classical Laver tables `A_1..A_4`, all-odd Bad Laver refutation at `(n-3, n-1, 0)`, period-complete divisibility homomorphism `S_{m*q} ->> S_q`, and universal 2-adic exact-LD tail transfer `f(m*2^k) >= 2/m` (`f(3*2^k) >= 2/3`).
+3. **Track 3 (`Palomar.track3_yang_baxter_and_minimal_non_medial`, `[]` ZERO axioms):** Exact biconditionals `IsShelf/IsRack/IsQuandle <-> QYBE`, Guarnieri-Vendramin `SkewLeftBrace.ybMap_isYangBaxter`, and minimal order-4 non-medial involutory quandle `nonMedialQ4`.
+4. **Track 4 (`Palomar.track4_finite_infinite_separation`, `[propext, Quot.sound]`):** Constructive Pigeonhole generalized Jezek collapse (`E316/E367 =>_fin E320/E313`), 104-vs-105 class split (12 Dehornoy 1998 literature-cited infinite separations + 4 isolated `OPEN_INFINITE` pairs `E371 -> {E310,E313,E317,E320}`), and infinite `Nat`-shift & `Int`-dyadic countermodels.
+5. **Track 5 (`Palomar.track5_equation677_bridge`, `[]` for LD specialization):** `LD + E677 => IsIdempotent /\ E255` (witnessed by `R_5` and non-involutory `F_11`), plus unconditional finite `E677` reduction to right-fixed-point existence. Unrestricted finite `E677 -> E255` remains OPEN.
+
+## Verification Engines
+- Six independent Lean 4.35.0 kernels: `lean --wfail` (48 jobs), `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified` (71,822 decls), `con-ron --verified` (71,822 decls), `nanoda_bin` (73,259 decls, 0 errors), plus live negative tamper gate (`rc=1` on false `E48 -> E374`).
+- Polyglot differential verifiers: zero-dep Rust (`#![forbid(unsafe_code)]`, `clippy -D warnings`), Zig 0.17.1, ISO C11 (`-Werror`, 100k fuzz, 6/6 mutants killed), C++20 `constexpr`, dual-ABI x86-64 assembly, Python oracle (6/6 AST mutants killed).
+- Classical CPU quantum-info companion (strictly outside Lean trust base): Moonlab WASM 6-qubit QYBE (`err=0.00`), QGTL Fubini-Study metric (`err=6.86e-9`), QRNG bit-exact mixer.

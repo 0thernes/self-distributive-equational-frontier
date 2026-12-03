@@ -1,0 +1,72 @@
+{
+  "c11": {
+    "c11_status": "PASS",
+    "m_e48_n9_ld": 729,
+    "q4_ld": 64,
+    "r5_e677": true,
+    "f11_e677": true,
+    "bad_laver_3x2k": {
+      "6": 185,
+      "12": 1608,
+      "24": 12858,
+      "48": 107138
+    },
+    "odd_3_to_63_refuted": true
+  },
+  "c11_fuzz": {
+    "c11_fuzz_status": "PASS",
+    "qybe_ld_biconditional_checks": 50000,
+    "laver_hom_tail_checks": 50000,
+    "total_iterations": 100000
+  },
+  "cpp20": {
+    "cpp20_constexpr_status": "PASS",
+    "s6_ld": 185,
+    "s12_ld": 1608,
+    "m_e48_n9_constexpr": true
+  },
+  "x86_64_asm": {
+    "x86_64_asm_status": "PASS",
+    "m_e48_n9_asm": 729,
+    "verified_orders": [
+      3,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24
+    ]
+  },
+  "qgtl": {
+    "engine": "qgtl-diffgeo",
+    "orth_pairs": 120,
+    "max_orth_dev": 0.0,
+    "braid_geodesic_max_g_tt_err": 6.862e-09,
+    "all_passed": true
+  },
+  "qrng": {
+    "engine": "qrng-c11-mixer",
+    "honest_label": "Deterministic classical 64-bit mixer (NOT quantum randomness)",
+    "seed": 2026,
+    "first5": [
+      "e25aada802f76bc6",
+      "7af75fe4343cbf15",
+      "fb2a7ef1f5b290b2",
+      "15f2b4968ccc6e80",
+      "cf757c5761648a52"
+    ],
+    "kat_passed": true,
+    "m_e48_n9_random_checks": 100000
+  },
+  "moonlab_qrng_bit_exact_match": true,
+  "eshkol_interpreter_found": null,
+  "eshkol_output": null,
+  "rust_clippy_zero_warnings": true,
+  "rust_tests_passed": true,
+  "zig_passed": true,
+  "python_oracle_passed": true,
+  "python_mutation_6_of_6_killed": true,
+  "c11_mutation_6_of_6_killed": true,
+  "all_passed": true
+}

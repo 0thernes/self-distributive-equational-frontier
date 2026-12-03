@@ -1,0 +1,21 @@
+{
+  "engine": "moonlab-wasm-v1.2.1",
+  "honest_label": "Classical 6-qubit CPU state-vector simulation (NO quantum hardware; outside Lean trust base)",
+  "quandle": "nonMedialQ4 (order 4 involutory quandle)",
+  "qubits": 6,
+  "dimension": 64,
+  "states_tested": 500,
+  "max_qybe_l2_err": 0,
+  "max_unitarity_err": 4.440892098500626e-16,
+  "tampered_control_max_l2_err": 0.6554125367472335,
+  "braided_separable_purity": 0.625,
+  "mixer_seed": 2026,
+  "mixer_first5": [
+    "e25aada802f76bc6",
+    "7af75fe4343cbf15",
+    "fb2a7ef1f5b290b2",
+    "15f2b4968ccc6e80",
+    "cf757c5761648a52"
+  ],
+  "all_passed": true
+}

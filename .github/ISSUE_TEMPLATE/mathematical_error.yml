@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: Mathematical Error or Counterexample
+description: Report a statement-fidelity issue, erratum, or counterexample to an open frontier.
+labels: ["hole"]
+body:
+  - type: input
+    id: claim_id
+    attributes:
+      label: Claim ID / Theorem Name
+      placeholder: e.g., C08 (OPEN_INFINITE E371 -> E313) or Palomar.track1_complete_finite_atlas
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Formal Proof or Concrete Countermodel
+      placeholder: Include exact Cayley table or Lean 4.35.0 snippet.
+    validations:
+      required: true
