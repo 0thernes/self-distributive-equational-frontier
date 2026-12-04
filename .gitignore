@@ -26,3 +26,8 @@ zig-out/
 .env
 .DS_Store
 Thumbs.db
+
+# Large kernel export & build artifacts
+*.export
+dist/Solution.export
+.venv/

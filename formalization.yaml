@@ -1,72 +1,150 @@
-# SPDX-License-Identifier: CC-BY-4.0
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+# SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
-schema_version: "1.1"
-title: "The Chiral Self-Distributive Equational Universe: Exhaustive 410x410 Finite-Shelf Atlas, 2-Adic Bad Laver Bounds, Yang-Baxter Bridges, and Finite-vs-Infinite Separation"
-author: "Alexander Stephen Donahue"
-orcid: "0009-0006-8168-9648"
-affiliation: "Independent Researcher, Spokane, WA, USA"
-contact: "0_0@0thernes.art"
-repository: "https://github.com/0thernes/self-distributive-equational-frontier"
-toolchain: "leanprover/lean4:v4.35.0"
-mathlib_dependency: false
-counts:
-  total_lean_theorems: 12733
-  chiral_order_le3_equations: 410
-  finite_pairs_total: 168100
-  finite_pairs_true: 69069
-  finite_pairs_false: 99031
-  finite_pairs_open: 0
-  general_pairs_true: 69053
-  finite_equivalence_classes: 104
-  general_equivalence_classes: 105
-  irreducible_finite_shelves: 36
-  atomic_edges: 855
-  quotient_matrix_theorems: 10816
-verified_kernels:
-  - "lean (lake build --wfail, 48 jobs, 0 warnings)"
-  - "leanchecker --fresh PalomarSolution"
-  - "leanchecker-paranoid --fresh PalomarSolution"
-  - "con-leche --verified (71,822 declarations)"
-  - "con-ron --verified (71,822 declarations)"
-  - "nanoda_bin (73,259 declarations, 0 errors)"
-permitted_axioms:
+version: v0.4
+release_version: 1.0.0
+project:
+  name: 'The Chiral Self-Distributive Equational Universe: Exhaustive 410x410 Finite-Shelf Atlas, 2-Adic
+    Bad Laver Bounds, Yang-Baxter Bridges, and Finite-vs-Infinite Separation'
+  description: Zero-Mathlib Lean 4.35.0 six-kernel formalization (12,742 theorems) proving 100% resolution
+    of the 410x410 = 168,100-pair chiral order-<=3 finite-shelf equational implication atlas (69,069 true,
+    99,031 false, 0 open, 104 equivalence classes, sharp minimal countermodel M_{48,9} at order n=9),
+    universal odd Bad Laver non-LD obstruction and 2-adic exact-LD tail transfer f(m*2^k) >= 2/m, zero-axiom
+    shelf/rack/quandle <-> QYBE & skew-left-brace bridges, generalized finite Jezek 3-triviality collapse,
+    and zero-axiom LD + E677 => E255 specialization + finite reduction.
+  authors:
+  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, github:0thernes)
+  responsible_maintainers:
+  - Alexander Stephen Donahue (0_0@0thernes.art, github:0thernes)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.RA
+  - math.LO
+  - math.QA
+  - cs.LO
+  msc2020:
+  - 20N02
+  - 08A05
+  - 16T25
+  - 03B35
+sources:
+- title: The Chiral Self-Distributive Equational Universe
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/self-distributive-equational-frontier
+  type: original-proof
+  relationship: formalizes
+  note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not peer reviewed).
+- title: Free self-distributive groupoids
+  authors:
+  - Patrick Dehornoy
+  id: https://doi.org/10.1080/00927879808826252
+  type: article
+  relationship: background
+  note: Cited externally for infinite non-3-triviality separation; 4 unrestricted infinite pairs remain
+    explicitly open.
+status:
+  scope: 12,742 zero-Mathlib Lean 4.35.0 theorems verified across 6 independent kernels. Unrestricted
+    finite E677 => E255 and 4 infinite E371 pairs remain explicitly open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
   - propext
   - Classical.choice
   - Quot.sound
-classical_choice_only_in_tracks:
-  - "Track 2 (BadLaver omega modular arithmetic)"
-  - "Track 5 (Equation677 finite reduction & omega modular arithmetic)"
-zero_classical_choice_tracks:
-  - "Track 1 (Complete 410x410 finite atlas & order-9 separation: [propext, Quot.sound])"
-  - "Track 3 (QYBE biconditionals, SkewLeftBrace, minimal non-medial Q4: [] ZERO axioms)"
-  - "Track 4 (Generalized Jezek finite collapse & infinite separations: [propext, Quot.sound])"
-native_decide_used: false
-sorry_in_default_targets: false
-palomar_challenge_module: "PalomarChallenge"
-palomar_solution_module: "PalomarSolution"
-comparator_config: "lean/comparator.json"
-verify_axioms_file: "lean/VerifyAxioms.lean"
-headline_theorems:
-  - name: "Palomar.track1_complete_finite_atlas"
-    track: "Track 1: Exhaustive 410x410 Chiral Order-<=3 Finite-Shelf Atlas"
-    status: "VERIFIED_KERNEL"
-  - name: "Palomar.track1_e48_not_implies_e374"
-    track: "Track 1: Exact Order-9 Separation (M_e48_n9)"
-    status: "VERIFIED_KERNEL"
-  - name: "Palomar.track2_bad_laver_frontier"
-    track: "Track 2: Classical & Bad Laver Tables (All-Odd Refutation + 2-Adic Exact-LD Tail Transfer)"
-    status: "VERIFIED_KERNEL"
-  - name: "Palomar.track3_yang_baxter_and_minimal_non_medial"
-    track: "Track 3: Set-Theoretic QYBE Biconditionals, Skew Left Braces, & Minimal Non-Medial Quandle"
-    status: "VERIFIED_KERNEL"
-  - name: "Palomar.track4_finite_infinite_separation"
-    track: "Track 4: Generalized Jezek Finite Zeropotent 3-Triviality & Finite-vs-Infinite Separations"
-    status: "VERIFIED_KERNEL"
-  - name: "Palomar.track5_equation677_bridge"
-    track: "Track 5: LD + E677 -> Idempotent & E255 + Unrestricted Finite E677 Structural Reduction"
-    status: "VERIFIED_KERNEL"
-open_frontier_boundaries:
-  - "Unrestricted finite Equation677 -> Equation255 (without LD) remains OPEN; Track 5 proves the complete LD specialization and an unconditional finite reduction to right-fixed-point existence (SAT-verified UNSAT for n=2..6)."
-  - "Infinite-shelf status of LD + E371 (x ▷ x = (y ▷ z) ▷ z) -> E313 (4 of 168,100 unrestricted pairs) remains OPEN_INFINITE_ONLY; finite-shelf status is 100% proved TRUE via Jezek collapse."
-  - "Infinite-shelf refutation of LD + E316/E367 -> E313 (12 of 168,100 unrestricted pairs) is cited from Dehornoy (1998, Comm. Algebra 26, 1967-1978, doi:10.1080/00927879808826252) and is NOT formalized inside the Lean 4 kernel."
-  - "Classical Moonlab WASM, QGTL, QRNG, and Eshkol modules execute classical CPU arithmetic strictly outside the Lean 4 trust base."
+automation:
+  methods:
+  - method: manual
+    notes: Alexander Stephen Donahue directed problem formulation, frontier exploration, verification
+      standards (Build Standard v1.2.0), falsification audits, and manuscript review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    - Claude / Codex (local agentic workflows)
+    framework: Antigravity
+    notes: Assisted with zero-Mathlib Lean 4.35.0 proof engineering, six-kernel verification, polyglot
+      differential oracles, and AMS-LaTeX drafting under human direction.
+review:
+  status: self-assessed
+  notes: Independent research preprint (not externally peer reviewed). Verified locally across 6 independent
+    Lean 4.35.0 kernels (lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin) with
+    live negative tamper gates and independent compiled polyglot oracles.
+legacy_metadata:
+  schema_version: '1.1'
+  title: 'The Chiral Self-Distributive Equational Universe: Exhaustive 410x410 Finite-Shelf Atlas, 2-Adic
+    Bad Laver Bounds, Yang-Baxter Bridges, and Finite-vs-Infinite Separation'
+  author: Alexander Stephen Donahue
+  orcid: 0009-0006-8168-9648
+  affiliation: Independent Researcher, Spokane, WA, USA
+  contact: 0_0@0thernes.art
+  repository: https://github.com/0thernes/self-distributive-equational-frontier
+  toolchain: leanprover/lean4:v4.35.0
+  mathlib_dependency: false
+  counts:
+    total_lean_theorems: 12733
+    chiral_order_le3_equations: 410
+    finite_pairs_total: 168100
+    finite_pairs_true: 69069
+    finite_pairs_false: 99031
+    finite_pairs_open: 0
+    general_pairs_true: 69053
+    finite_equivalence_classes: 104
+    general_equivalence_classes: 105
+    irreducible_finite_shelves: 36
+    atomic_edges: 855
+    quotient_matrix_theorems: 10816
+  verified_kernels:
+  - lean (lake build --wfail, 48 jobs, 0 warnings)
+  - leanchecker --fresh PalomarSolution
+  - leanchecker-paranoid --fresh PalomarSolution
+  - con-leche --verified (71,822 declarations)
+  - con-ron --verified (71,822 declarations)
+  - nanoda_bin (73,259 declarations, 0 errors)
+  permitted_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  classical_choice_only_in_tracks:
+  - Track 2 (BadLaver omega modular arithmetic)
+  - Track 5 (Equation677 finite reduction & omega modular arithmetic)
+  zero_classical_choice_tracks:
+  - 'Track 1 (Complete 410x410 finite atlas & order-9 separation: [propext, Quot.sound])'
+  - 'Track 3 (QYBE biconditionals, SkewLeftBrace, minimal non-medial Q4: [] ZERO axioms)'
+  - 'Track 4 (Generalized Jezek finite collapse & infinite separations: [propext, Quot.sound])'
+  native_decide_used: false
+  sorry_in_default_targets: false
+  palomar_challenge_module: PalomarChallenge
+  palomar_solution_module: PalomarSolution
+  comparator_config: lean/comparator.json
+  verify_axioms_file: lean/VerifyAxioms.lean
+  headline_theorems:
+  - name: Palomar.track1_complete_finite_atlas
+    track: 'Track 1: Exhaustive 410x410 Chiral Order-<=3 Finite-Shelf Atlas'
+    status: VERIFIED_KERNEL
+  - name: Palomar.track1_e48_not_implies_e374
+    track: 'Track 1: Exact Order-9 Separation (M_e48_n9)'
+    status: VERIFIED_KERNEL
+  - name: Palomar.track2_bad_laver_frontier
+    track: 'Track 2: Classical & Bad Laver Tables (All-Odd Refutation + 2-Adic Exact-LD Tail Transfer)'
+    status: VERIFIED_KERNEL
+  - name: Palomar.track3_yang_baxter_and_minimal_non_medial
+    track: 'Track 3: Set-Theoretic QYBE Biconditionals, Skew Left Braces, & Minimal Non-Medial Quandle'
+    status: VERIFIED_KERNEL
+  - name: Palomar.track4_finite_infinite_separation
+    track: 'Track 4: Generalized Jezek Finite Zeropotent 3-Triviality & Finite-vs-Infinite Separations'
+    status: VERIFIED_KERNEL
+  - name: Palomar.track5_equation677_bridge
+    track: 'Track 5: LD + E677 -> Idempotent & E255 + Unrestricted Finite E677 Structural Reduction'
+    status: VERIFIED_KERNEL
+  open_frontier_boundaries:
+  - Unrestricted finite Equation677 -> Equation255 (without LD) remains OPEN; Track 5 proves the complete
+    LD specialization and an unconditional finite reduction to right-fixed-point existence (SAT-verified
+    UNSAT for n=2..6).
+  - Infinite-shelf status of LD + E371 (x ▷ x = (y ▷ z) ▷ z) -> E313 (4 of 168,100 unrestricted pairs)
+    remains OPEN_INFINITE_ONLY; finite-shelf status is 100% proved TRUE via Jezek collapse.
+  - Infinite-shelf refutation of LD + E316/E367 -> E313 (12 of 168,100 unrestricted pairs) is cited from
+    Dehornoy (1998, Comm. Algebra 26, 1967-1978, doi:10.1080/00927879808826252) and is NOT formalized
+    inside the Lean 4 kernel.
+  - Classical Moonlab WASM, QGTL, QRNG, and Eshkol modules execute classical CPU arithmetic strictly outside
+    the Lean 4 trust base.

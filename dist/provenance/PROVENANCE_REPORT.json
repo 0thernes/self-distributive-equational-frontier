@@ -1,17 +1,18 @@
 {
-  "generated_utc": "2026-12-03T10:05:39.210299+00:00",
-  "manifest_entries": 187,
+  "repo": "self-distributive-equational-frontier",
+  "version": "v1.0.0",
+  "generated_utc": "2026-12-04T23:30:29Z",
+  "manifest_entries": 189,
   "artifacts": {
     "MANIFEST.sha256": {
       "path": "MANIFEST.sha256",
-      "size_bytes": 17795,
-      "sha256": "8eff6a619171e07f781c156184854583365f3fdf3df6d57fe23ce052840e4385",
+      "sha256": "8b73f1d136dba5d48568af7c1199c81efc46ad25011b2cd81a205b851a8f21b2",
+      "size_bytes": 17990,
       "rfc3161": {
         "file": "dist/provenance/MANIFEST.sha256.tsr",
-        "tsa_url": "http://timestamp.digicert.com",
-        "size_bytes": 6006,
+        "tsa": "http://timestamp.digicert.com",
         "verified": true,
-        "detail": "RFC3161 GRANTED; SHA-256 imprint verified; genTime=20261203100539Z"
+        "tamper_rejected": true
       },
       "opentimestamps": {
         "file": "dist/provenance/MANIFEST.sha256.ots",
@@ -20,21 +21,19 @@
           "https://b.pool.opentimestamps.org/digest",
           "https://alice.btc.calendar.opentimestamps.org/digest"
         ],
-        "size_bytes": 721,
         "verified": true,
-        "detail": "OpenTimestamps v1 SHA-256 verified (721 bytes)"
+        "tamper_rejected": true
       }
     },
     "Donahue_2026_Self_Distributive_Equational_Frontier.pdf": {
       "path": "dist/Donahue_2026_Self_Distributive_Equational_Frontier.pdf",
-      "size_bytes": 238477,
       "sha256": "1c87b61e394f0ac3e2a2f594afba9126f08826e4e610fe585b5090551e9c676f",
+      "size_bytes": 238477,
       "rfc3161": {
         "file": "dist/provenance/Donahue_2026_Self_Distributive_Equational_Frontier.pdf.tsr",
-        "tsa_url": "http://timestamp.digicert.com",
-        "size_bytes": 6007,
+        "tsa": "http://timestamp.digicert.com",
         "verified": true,
-        "detail": "RFC3161 GRANTED; SHA-256 imprint verified; genTime=20261203100544Z"
+        "tamper_rejected": true
       },
       "opentimestamps": {
         "file": "dist/provenance/Donahue_2026_Self_Distributive_Equational_Frontier.pdf.ots",
@@ -43,21 +42,19 @@
           "https://b.pool.opentimestamps.org/digest",
           "https://alice.btc.calendar.opentimestamps.org/digest"
         ],
-        "size_bytes": 686,
         "verified": true,
-        "detail": "OpenTimestamps v1 SHA-256 verified (686 bytes)"
+        "tamper_rejected": true
       }
     },
     "arxiv_submission.tar.gz": {
       "path": "dist/arxiv_submission.tar.gz",
-      "size_bytes": 26233,
       "sha256": "df9dded529877e40721e830c9c934e12cf1173aa2b2ca4696182483869c85900",
+      "size_bytes": 26233,
       "rfc3161": {
         "file": "dist/provenance/arxiv_submission.tar.gz.tsr",
-        "tsa_url": "http://timestamp.digicert.com",
-        "size_bytes": 6006,
+        "tsa": "http://timestamp.digicert.com",
         "verified": true,
-        "detail": "RFC3161 GRANTED; SHA-256 imprint verified; genTime=20261203100549Z"
+        "tamper_rejected": true
       },
       "opentimestamps": {
         "file": "dist/provenance/arxiv_submission.tar.gz.ots",
@@ -66,19 +63,10 @@
           "https://b.pool.opentimestamps.org/digest",
           "https://alice.btc.calendar.opentimestamps.org/digest"
         ],
-        "size_bytes": 721,
         "verified": true,
-        "detail": "OpenTimestamps v1 SHA-256 verified (721 bytes)"
+        "tamper_rejected": true
       }
     }
-  },
-  "negative_tamper_test": {
-    "target": "MANIFEST.sha256 (1-byte bit flip)",
-    "rfc3161_rejected": true,
-    "rfc3161_detail": "SHA-256 MessageImprint mismatch (TAMPERED or wrong file!)",
-    "ots_rejected": true,
-    "ots_detail": "OpenTimestamps SHA-256 digest mismatch (TAMPERED or wrong file!)",
-    "passed": true
   },
   "all_passed": true
 }
