@@ -284,27 +284,154 @@ theorem badLaver_period_dvd_of_rowComplete (q pq : Nat) (hq : 2 ≤ q)
   rw [hp1] at hdvd
   exact ⟨hdvd, Nat.le_of_dvd (by omega) hdvd⟩
 
-/-! ### Part 4: O(1) Kernel-Certified Period Checker & Concrete Ladders (`N = 0, 1, 2, 3`) -/
+/-! ### Part 4: O(log N) Binary-Tree Kernel-Certified Period Checker & Concrete Ladders (`N = 0, 1, 2, 3`) -/
 
-def checkPeriod1 (N p : Nat) : Bool :=
-  let T := buildLaverTable N
-  checkTableMatchesRec N T &&
-  (tblGet T 0 (p - 1) == N - 1) &&
-  (List.range (p - 1)).all (fun q => tblGet T 0 q != N - 1)
+/-- Fixed-depth balanced binary tree giving O(depth) kernel lookup and update (eliminates
+    quadratic `Array.push` / linear `List.getD` kernel blowup on `N = 49, 71`). -/
+inductive BTree (α : Type) where
+  | leaf (v : α)
+  | node (l r : BTree α)
 
-theorem hasPeriod1_of_check (N p : Nat) (hN : 2 ≤ N) (hp : 1 ≤ p) (hpN : p ≤ N)
-    (h : checkPeriod1 N p = true) : HasPeriod1 N p := by
+def BTree.mkConst {α : Type} (v : α) : Nat → BTree α
+  | 0 => .leaf v
+  | d + 1 =>
+    let sub := BTree.mkConst v d
+    .node sub sub
+
+def BTree.get {α : Type} (defVal : α) : Nat → BTree α → Nat → α
+  | 0, .leaf v, _ => v
+  | _ + 1, .leaf v, _ => v
+  | 0, .node _ _, _ => defVal
+  | d + 1, .node l r, i =>
+    if i &&& (1 <<< d) == 0 then BTree.get defVal d l i else BTree.get defVal d r i
+
+def BTree.set {α : Type} : Nat → BTree α → Nat → α → BTree α
+  | 0, _, _, v => .leaf v
+  | _ + 1, .leaf old, _, _ => .leaf old
+  | d + 1, .node l r, i, v =>
+    if i &&& (1 <<< d) == 0 then .node (BTree.set d l i v) r
+    else .node l (BTree.set d r i v)
+
+def btGet (d : Nat) (T : BTree (BTree Nat)) (x y : Nat) : Nat :=
+  BTree.get 0 d (BTree.get (.leaf 0) d T x) y
+
+def buildBTRow (d N : Nat) (T : BTree (BTree Nat)) (x1 : Nat) : BTree Nat :=
+  let rec go (rem y cur : Nat) (row : BTree Nat) : BTree Nat :=
+    match rem with
+    | 0 => row
+    | rem' + 1 =>
+      let row' := BTree.set d row y cur
+      let nxt := btGet d T cur x1
+      go rem' (y + 1) nxt row'
+  go N 0 x1 (BTree.mkConst 0 d)
+
+def buildBTBot (d N : Nat) : BTree Nat :=
+  let rec go (rem y : Nat) (row : BTree Nat) : BTree Nat :=
+    match rem with
+    | 0 => row
+    | rem' + 1 => go rem' (y + 1) (BTree.set d row y y)
+  go N 0 (BTree.mkConst 0 d)
+
+def buildBTTable (d N : Nat) : BTree (BTree Nat) :=
+  let emptyRow := BTree.mkConst 0 d
+  let init := BTree.set d (BTree.mkConst emptyRow d) (N - 1) (buildBTBot d N)
+  let rec loop (rem : Nat) (T : BTree (BTree Nat)) : BTree (BTree Nat) :=
+    match rem with
+    | 0 => T
+    | rem' + 1 =>
+      let x := rem'
+      let row := buildBTRow d N T (x + 1)
+      loop rem' (BTree.set d T x row)
+  loop (N - 1) init
+
+def allBelow (n : Nat) (f : Nat → Bool) : Bool :=
+  match n with
+  | 0 => true
+  | k + 1 => f k && allBelow k f
+
+theorem allBelow_true {n : Nat} {f : Nat → Bool} (h : allBelow n f = true) :
+    ∀ k, k < n → f k = true := by
+  induction n with
+  | zero => intro k hk; omega
+  | succ m ih =>
+    intro k hk
+    unfold allBelow at h
+    have hp := Bool.and_eq_true_iff.mp h
+    by_cases hkm : k = m
+    · subst hkm; exact hp.1
+    · exact ih hp.2 k (by omega)
+
+def checkBTMatchesRec (d N : Nat) (T : BTree (BTree Nat)) : Bool :=
+  allBelow N (fun y => btGet d T (N - 1) y == y) &&
+  allBelow (N - 1) (fun x =>
+    (btGet d T x 0 == x + 1) &&
+    allBelow (N - 1) (fun y =>
+      let v := btGet d T x y
+      (v > x) && (v < N) && (btGet d T x (y + 1) == btGet d T v (x + 1))))
+
+theorem btGet_eq_badLaver (d N : Nat) (hN : 1 ≤ N) (T : BTree (BTree Nat))
+    (hmatch : checkBTMatchesRec d N T = true) :
+    ∀ x, x < N → ∀ y, y < N → btGet d T x y = badLaver N x y := by
+  have hboth := Bool.and_eq_true_iff.mp hmatch
+  have hbot : ∀ y, y < N → btGet d T (N - 1) y = y := fun y hy =>
+    eq_of_beq (allBelow_true hboth.1 y hy)
+  have hnonbot : ∀ x, x + 1 < N →
+      btGet d T x 0 = x + 1 ∧
+      (∀ y, y + 1 < N → btGet d T x y > x ∧ btGet d T x y < N ∧
+        btGet d T x (y + 1) = btGet d T (btGet d T x y) (x + 1)) := by
+    intro x hx
+    have hx' := Bool.and_eq_true_iff.mp (allBelow_true hboth.2 x (by omega))
+    refine ⟨eq_of_beq hx'.1, fun y hy => ?_⟩
+    have hy' := Bool.and_eq_true_iff.mp (allBelow_true hx'.2 y (by omega))
+    have hy1 := Bool.and_eq_true_iff.mp hy'.1
+    exact ⟨of_decide_eq_true hy1.1, of_decide_eq_true hy1.2, eq_of_beq hy'.2⟩
+  suffices hdist : ∀ dist, dist < N → ∀ y, y < N → btGet d T (N - 1 - dist) y = badLaver N (N - 1 - dist) y by
+    intro x hx y hy
+    have hrew : N - 1 - (N - 1 - x) = x := by omega
+    have h := hdist (N - 1 - x) (by omega) y hy
+    rw [hrew] at h
+    exact h
+  intro dist
+  refine Nat.strongRecOn (motive := fun dist => dist < N → ∀ y, y < N → btGet d T (N - 1 - dist) y = badLaver N (N - 1 - dist) y) dist ?_
+  intro dist ih hdist y hy
+  cases dist with
+  | zero =>
+    rw [Nat.sub_zero, hbot y hy, badLaver_bottom N y hN, Nat.mod_eq_of_lt hy]
+  | succ dist' =>
+    have hx1 : (N - 1 - (dist' + 1)) + 1 < N := by omega
+    have ⟨h0, hstep⟩ := hnonbot (N - 1 - (dist' + 1)) hx1
+    induction y with
+    | zero =>
+      rw [h0, badLaver_col0 N (N - 1 - (dist' + 1)) hx1]
+    | succ y' ihy =>
+      have ⟨_, _, hrec⟩ := hstep y' (by omega)
+      rw [hrec, ihy (by omega), badLaver_step N (N - 1 - (dist' + 1)) y' hx1]
+      have hu_gt := badLaver_gt N (N - 1 - (dist' + 1)) y' hx1
+      have hu_lt := badLaver_lt N (N - 1 - (dist' + 1)) y' (by omega)
+      have hih := ih (N - 1 - badLaver N (N - 1 - (dist' + 1)) y') (by omega) (by omega) ((N - 1 - (dist' + 1)) + 1) hx1
+      have hrew : N - 1 - (N - 1 - badLaver N (N - 1 - (dist' + 1)) y') = badLaver N (N - 1 - (dist' + 1)) y' := by omega
+      rw [hrew] at hih
+      exact hih
+
+def checkPeriod1 (d N p : Nat) : Bool :=
+  let T := buildBTTable d N
+  checkBTMatchesRec d N T &&
+  (btGet d T 0 (p - 1) == N - 1) &&
+  allBelow (p - 1) (fun q => btGet d T 0 q != N - 1)
+
+theorem hasPeriod1_of_check (d N p : Nat) (hN : 2 ≤ N) (hp : 1 ≤ p) (hpN : p ≤ N)
+    (h : checkPeriod1 d N p = true) : HasPeriod1 N p := by
   unfold checkPeriod1 at h
   have h1 := Bool.and_eq_true_iff.mp h
   have h2 := Bool.and_eq_true_iff.mp h1.1
   have hmatch := h2.1
-  have hhit_tbl : tblGet (buildLaverTable N) 0 (p - 1) = N - 1 := eq_of_beq h2.2
-  have heq := tblGet_eq_badLaver N (by omega) (buildLaverTable N) hmatch
+  have hhit_tbl : btGet d (buildBTTable d N) 0 (p - 1) = N - 1 := eq_of_beq h2.2
+  have heq := btGet_eq_badLaver d N (by omega) (buildBTTable d N) hmatch
   apply (hasPeriod1_iff_badLaver N p hN).mpr
   refine ⟨hp, ?_, ?_⟩
   · rw [← heq 0 (by omega) (p - 1) (by omega)]; exact hhit_tbl
   · intro q hq hbad
-    have hq_tbl := List.all_eq_true.mp h1.2 q (List.mem_range.mpr hq)
+    have hq_tbl := allBelow_true h1.2 q hq
     have hq_eq := heq 0 (by omega) q (by omega)
     rw [← hq_eq] at hbad
     simp [hbad] at hq_tbl
@@ -314,10 +441,10 @@ theorem period1_n1 : HasPeriod1 1 1 := by
   refine ⟨Nat.le_refl 1, omaOp_bottom 1 1, fun q hq1 hq2 => by omega⟩
 
 -- Classical Laver tables `A_1 (2), A_2 (4), A_3 (8), A_4 (16)`
-theorem period1_n2 : HasPeriod1 2 1 := hasPeriod1_of_check 2 1 (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n4 : HasPeriod1 4 2 := hasPeriod1_of_check 4 2 (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n8 : HasPeriod1 8 4 := hasPeriod1_of_check 8 4 (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n16 : HasPeriod1 16 4 := hasPeriod1_of_check 16 4 (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n2 : HasPeriod1 2 1 := hasPeriod1_of_check 1 2 1 (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n4 : HasPeriod1 4 2 := hasPeriod1_of_check 2 4 2 (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n8 : HasPeriod1 8 4 := hasPeriod1_of_check 3 8 4 (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n16 : HasPeriod1 16 4 := hasPeriod1_of_check 4 16 4 (by decide) (by decide) (by decide) (by decide +kernel)
 
 /-- **Unconditional Infinite-Family Divisibility Corollaries (ALL `m ≥ 1`, hence ALL odd `2k+1`):** -/
 theorem mo321773_period_even_of_mult4 (m p : Nat) (hm : 1 ≤ m) (h : HasPeriod1 (m * 4) p) :
@@ -329,24 +456,22 @@ theorem mo321773_period_dvd4_of_mult8 (m p : Nat) (hm : 1 ≤ m) (h : HasPeriod1
   badLaver_period_dvd_of_rowComplete 8 4 (by decide) laverSpec_q8.q_complete period1_n8 m p hm h
 
 -- Certified Odd Bad Laver Ladder (`N = 0`, `n = 2k + 1`: periods 1, 2, 3, 5, 6, 8, 12)
-theorem period1_n3  : HasPeriod1 3  2  := hasPeriod1_of_check 3  2  (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n5  : HasPeriod1 5  3  := hasPeriod1_of_check 5  3  (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n9  : HasPeriod1 9  5  := hasPeriod1_of_check 9  5  (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n31 : HasPeriod1 31 6  := hasPeriod1_of_check 31 6  (by decide) (by decide) (by decide) (by decide +kernel)
-set_option maxRecDepth 4096 in
-theorem period1_n49 : HasPeriod1 49 8  := hasPeriod1_of_check 49 8  (by decide) (by decide) (by decide) (by decide +kernel)
-set_option maxRecDepth 4096 in
-theorem period1_n71 : HasPeriod1 71 12 := hasPeriod1_of_check 71 12 (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n3  : HasPeriod1 3  2  := hasPeriod1_of_check 2 3  2  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n5  : HasPeriod1 5  3  := hasPeriod1_of_check 3 5  3  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n9  : HasPeriod1 9  5  := hasPeriod1_of_check 4 9  5  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n31 : HasPeriod1 31 6  := hasPeriod1_of_check 5 31 6  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n49 : HasPeriod1 49 8  := hasPeriod1_of_check 6 49 8  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n71 : HasPeriod1 71 12 := hasPeriod1_of_check 7 71 12 (by decide) (by decide) (by decide) (by decide +kernel)
 
 -- Certified Dyadic-Coset Witnesses (`N = 1, 2, 3`)
-theorem period1_n6  : HasPeriod1 6  3  := hasPeriod1_of_check 6  3  (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n10 : HasPeriod1 10 4  := hasPeriod1_of_check 10 4  (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n14 : HasPeriod1 14 5  := hasPeriod1_of_check 14 5  (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n34 : HasPeriod1 34 6  := hasPeriod1_of_check 34 6  (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n20 : HasPeriod1 20 8  := hasPeriod1_of_check 20 8  (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n28 : HasPeriod1 28 10 := hasPeriod1_of_check 28 10 (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n24 : HasPeriod1 24 8  := hasPeriod1_of_check 24 8  (by decide) (by decide) (by decide) (by decide +kernel)
-theorem period1_n40 : HasPeriod1 40 12 := hasPeriod1_of_check 40 12 (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n6  : HasPeriod1 6  3  := hasPeriod1_of_check 3 6  3  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n10 : HasPeriod1 10 4  := hasPeriod1_of_check 4 10 4  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n14 : HasPeriod1 14 5  := hasPeriod1_of_check 4 14 5  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n34 : HasPeriod1 34 6  := hasPeriod1_of_check 6 34 6  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n20 : HasPeriod1 20 8  := hasPeriod1_of_check 5 20 8  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n28 : HasPeriod1 28 10 := hasPeriod1_of_check 5 28 10 (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n24 : HasPeriod1 24 8  := hasPeriod1_of_check 5 24 8  (by decide) (by decide) (by decide) (by decide +kernel)
+theorem period1_n40 : HasPeriod1 40 12 := hasPeriod1_of_check 6 40 12 (by decide) (by decide) (by decide) (by decide +kernel)
 
 /-- **Theorem L3 (`mo321773_odd_and_dyadic_bounds`):**
     Constructively certifies:
