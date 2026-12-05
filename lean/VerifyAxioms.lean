@@ -50,3 +50,11 @@ Every audited theorem MUST use strictly within standard `[propext, Classical.cho
 #print axioms SelfDistributive.AdversarialTests.refute_e48_implies_e374
 #print axioms SelfDistributive.AdversarialTests.refute_ld_implies_rd
 #print axioms SelfDistributive.AdversarialTests.refute_e367_implies_e40
+
+-- Sovereign Upstream Bridge Theorems (mo-321773: Bad Laver first-row periods)
+#print axioms SelfDistributive.MO321773Bridge.omaOp_eq_badLaver_succ
+#print axioms SelfDistributive.MO321773Bridge.badLaver_period_dvd_of_rowComplete
+#print axioms SelfDistributive.MO321773Bridge.mo321773_period_even_of_mult4
+#print axioms SelfDistributive.MO321773Bridge.mo321773_period_dvd4_of_mult8
+#print axioms SelfDistributive.MO321773Bridge.period1_n71
+#print axioms SelfDistributive.MO321773Bridge.mo321773_odd_and_dyadic_bounds

@@ -41,6 +41,7 @@ public import SelfDistributive.QuotientMatrix.Dispatch7
 public import SelfDistributive.CompleteAtlas
 public import SelfDistributive.NonVacuity
 public import SelfDistributive.AdversarialTests
+public import SelfDistributive.MO321773Bridge
 
 /-!
 # The Chiral Self-Distributive Equational Universe (`SelfDistributive`)
