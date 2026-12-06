@@ -1,12 +1,6 @@
 {
   "challenge_module": "PalomarChallenge",
   "solution_module": "PalomarSolution",
-  "permitted_axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "enable_nanoda": true,
   "theorem_names": [
     "Palomar.track1_complete_finite_atlas",
     "Palomar.track1_e48_not_implies_e374",
@@ -14,5 +8,11 @@
     "Palomar.track3_yang_baxter_and_minimal_non_medial",
     "Palomar.track4_finite_infinite_separation",
     "Palomar.track5_equation677_bridge"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
   ]
 }

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
 version: v0.4
@@ -12,10 +12,11 @@ project:
     universal odd Bad Laver non-LD obstruction and 2-adic exact-LD tail transfer f(m*2^k) >= 2/m, zero-axiom
     shelf/rack/quandle <-> QYBE & skew-left-brace bridges, generalized finite Jezek 3-triviality collapse,
     and zero-axiom LD + E677 => E255 specialization + finite reduction.
-  authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, github:0thernes)
-  responsible_maintainers:
-  - Alexander Stephen Donahue (0_0@0thernes.art, github:0thernes)
+  authors: &id001
+  - name: Alexander Stephen Donahue
+    github: 0thernes
+    orcid: 0009-0006-8168-9648
+  responsible_maintainers: *id001
   license: Apache-2.0
 classification:
   arxiv:
@@ -40,7 +41,7 @@ sources:
   authors:
   - Patrick Dehornoy
   id: https://doi.org/10.1080/00927879808826252
-  type: article
+  type: paper
   relationship: background
   note: Cited externally for infinite non-3-triviality separation; 4 unrestricted infinite pairs remain
     explicitly open.
